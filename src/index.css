@@ -167,6 +167,19 @@
   }
 }
 
+.mobile-menu {
+  animation: mobileMenuIn 0.25s ease-out both;
+}
+
+@keyframes mobileMenuIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
 /* Arabic (RTL): Cairo takes over Arabic glyphs while Latin stays in the Latin families. */
 html[lang='ar'] body {
   font-family: 'Inter Variable', 'Cairo Variable', ui-sans-serif, system-ui, sans-serif;
@@ -186,9 +199,14 @@ html[lang='ar'] .field-label {
   font-family: 'JetBrains Mono Variable', 'Cairo Variable', ui-monospace, monospace;
 }
 
-/* Letter-spacing breaks connected Arabic script — keep it at zero for every element. */
+/* Letter-spacing breaks connected Arabic script - keep it at zero for every element. */
 html[lang='ar'] * {
   letter-spacing: 0 !important;
+}
+
+/* Arabic visitors never see the English build-time prerender. */
+html[lang='ar'] [data-prerender] {
+  display: none;
 }
 
 @media (prefers-reduced-motion: reduce) {

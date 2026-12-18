@@ -65,7 +65,7 @@ const SmartImage = forwardRef(function SmartImage(
         alt={alt}
         loading={loading}
         decoding={decoding}
-        fetchPriority={fetchPriority}
+        fetchpriority={fetchPriority}
         onLoad={(event) => {
           setState('loaded');
           onLoad?.(event);

@@ -8,6 +8,7 @@ export default function ScrollProgress() {
     if (!bar) return undefined;
 
     let frame = 0;
+    let init = 0;
 
     const update = () => {
       frame = 0;
@@ -21,14 +22,17 @@ export default function ScrollProgress() {
       if (!frame) frame = requestAnimationFrame(update);
     };
 
-    update();
+    // Wait one frame so the first measurement happens after the initial paint
+    // instead of forcing a synchronous layout during mount.
+    init = requestAnimationFrame(update);
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll);
 
     return () => {
+      cancelAnimationFrame(init);
+      cancelAnimationFrame(frame);
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onScroll);
-      cancelAnimationFrame(frame);
     };
   }, []);
 

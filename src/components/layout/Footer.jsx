@@ -1,12 +1,9 @@
 import { ArrowUp, ArrowUpRight } from 'lucide-react';
-import { useLocation } from 'react-router-dom';
 import { useLanguage } from '../../contexts/LanguageContext';
 
-export default function Footer() {
-  const { pathname } = useLocation();
+export default function Footer({ onHome = true }) {
   const { t } = useLanguage();
   const { profile, footer, nav } = t;
-  const onHome = pathname === '/';
   const resolveHref = (href) => (onHome ? href : `/${href}`);
 
   return (

@@ -1,6 +1,10 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useLayoutEffect, useRef } from 'react';
 import { useLanguage } from '../../contexts/LanguageContext';
-import { gsap, prefersReducedMotion } from '../../lib/gsap';
+import { prefersReducedMotion } from '../../lib/gsap';
+
+const useIsomorphicLayoutEffect = typeof window !== 'undefined' ? useLayoutEffect : useEffect;
+
+const EASE = 'cubic-bezier(0.22, 1, 0.36, 1)';
 
 export default function SectionHeading({
   index,
@@ -13,49 +17,72 @@ export default function SectionHeading({
   const ref = useRef(null);
   const { isRtl } = useLanguage();
 
-  useEffect(() => {
-    if (prefersReducedMotion()) return undefined;
+  useIsomorphicLayoutEffect(() => {
     const el = ref.current;
-    if (!el) return undefined;
+    if (!el || prefersReducedMotion() || typeof IntersectionObserver === 'undefined') {
+      return undefined;
+    }
 
     const flip = isRtl ? -1 : 1;
     const dir = (from === 'right' ? 1 : -1) * flip;
-    const ctx = gsap.context(() => {
-      const trigger = { trigger: el, start: 'top 88%', once: true };
-
-      gsap.from(el.querySelector('[data-heading-eyebrow]'), {
-        x: dir * -36,
-        autoAlpha: 0,
+    const parts = [
+      {
+        node: el.querySelector('[data-heading-eyebrow]'),
+        dx: dir * -36,
+        y: 0,
+        delay: 0,
         duration: 0.75,
-        ease: 'power3.out',
-        scrollTrigger: trigger,
-      });
-
-      gsap.from(el.querySelector('[data-heading-title]'), {
-        x: dir * 64,
+      },
+      {
+        node: el.querySelector('[data-heading-title]'),
+        dx: dir * 64,
         y: 22,
-        autoAlpha: 0,
-        duration: 1.05,
         delay: 0.05,
-        ease: 'power3.out',
-        scrollTrigger: trigger,
-      });
+        duration: 1.05,
+      },
+      {
+        node: el.querySelector('[data-heading-copy]'),
+        dx: dir * 44,
+        y: 14,
+        delay: 0.14,
+        duration: 0.9,
+      },
+    ].filter((part) => part.node);
 
-      const copy = el.querySelector('[data-heading-copy]');
-      if (copy) {
-        gsap.from(copy, {
-          x: dir * 44,
-          y: 14,
-          autoAlpha: 0,
-          duration: 0.9,
-          delay: 0.14,
-          ease: 'power3.out',
-          scrollTrigger: trigger,
+    parts.forEach(({ node, dx, y }) => {
+      node.style.opacity = '0';
+      node.style.transform = `translate3d(${dx}px, ${y}px, 0)`;
+      node.style.willChange = 'opacity, transform';
+    });
+
+    let frame = 0;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+        observer.disconnect();
+        frame = requestAnimationFrame(() => {
+          parts.forEach(({ node, delay, duration }) => {
+            node.style.transition = `opacity ${duration}s ${EASE} ${delay}s, transform ${duration}s ${EASE} ${delay}s`;
+            node.style.opacity = '1';
+            node.style.transform = 'translate3d(0, 0, 0)';
+          });
         });
-      }
-    }, el);
+      },
+      { rootMargin: '0px 0px -8% 0px', threshold: 0.01 },
+    );
 
-    return () => ctx.revert();
+    observer.observe(el);
+
+    const clear = (event) => {
+      if (event.target?.style) event.target.style.willChange = '';
+    };
+    el.addEventListener('transitionend', clear);
+
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+      el.removeEventListener('transitionend', clear);
+    };
   }, [from, isRtl]);
 
   return (

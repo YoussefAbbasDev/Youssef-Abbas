@@ -1,18 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUpRight, Menu, Moon, Sun, X } from 'lucide-react';
-import { useLocation } from 'react-router-dom';
 import { useTheme } from '../../contexts/ThemeContext';
 import { useLanguage } from '../../contexts/LanguageContext';
 
-export default function Header() {
+export default function Header({ onHome = true }) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState('');
   const { theme, toggleTheme } = useTheme();
   const { lang, t, toggleLang } = useLanguage();
-  const { pathname } = useLocation();
-  const onHome = pathname === '/';
   const resolveHref = (href) => (onHome ? href : `/${href}`);
   const closeRef = useRef(null);
   const menuButtonRef = useRef(null);
@@ -22,41 +18,64 @@ export default function Header() {
 
   useEffect(() => {
     let frame = 0;
+    let tops = [];
 
+    // Measure section positions only on mount/resize; scrolling just compares
+    // against the cached offsets so no layout is read on every scroll frame.
     const measure = () => {
-      frame = 0;
-      setScrolled(window.scrollY > 24);
+      tops = navItems
+        .map((item) => {
+          const section = document.getElementById(item.href.slice(1));
+          if (!section) return null;
+          return {
+            href: item.href,
+            top: section.getBoundingClientRect().top + window.scrollY,
+          };
+        })
+        .filter(Boolean);
+    };
 
-      const threshold = window.scrollY + 160;
+    const update = () => {
+      frame = 0;
+      const y = window.scrollY;
+      setScrolled(y > 24);
+
+      const threshold = y + 160;
       let current = '';
       let closest = -Infinity;
-
-      for (const item of navItems) {
-        const section = document.getElementById(item.href.slice(1));
-        if (!section) continue;
-
-        const top = section.getBoundingClientRect().top + window.scrollY;
-        if (top <= threshold && top > closest) {
-          closest = top;
+      for (const item of tops) {
+        if (item.top <= threshold && item.top > closest) {
+          closest = item.top;
           current = item.href;
         }
       }
-
       setActive(current);
     };
 
-    const requestMeasure = () => {
-      if (!frame) frame = requestAnimationFrame(measure);
+    const requestUpdate = () => {
+      if (!frame) frame = requestAnimationFrame(update);
     };
 
-    measure();
-    window.addEventListener('scroll', requestMeasure, { passive: true });
-    window.addEventListener('resize', requestMeasure);
+    const onResize = () => {
+      measure();
+      requestUpdate();
+    };
+
+    const init = requestAnimationFrame(() => {
+      measure();
+      update();
+    });
+
+    window.addEventListener('scroll', requestUpdate, { passive: true });
+    window.addEventListener('resize', onResize);
+    window.addEventListener('load', onResize);
 
     return () => {
-      window.removeEventListener('scroll', requestMeasure);
-      window.removeEventListener('resize', requestMeasure);
       cancelAnimationFrame(frame);
+      cancelAnimationFrame(init);
+      window.removeEventListener('scroll', requestUpdate);
+      window.removeEventListener('resize', onResize);
+      window.removeEventListener('load', onResize);
     };
   }, [navItems]);
 
@@ -207,20 +226,15 @@ export default function Header() {
         </div>
       </header>
 
-      <AnimatePresence>
-        {open ? (
-          <motion.div
-            ref={dialogRef}
-            id="mobile-menu"
-            role="dialog"
-            aria-modal="true"
-            aria-label={t.ui.mobileNav}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.25, ease: 'easeOut' }}
-            className="safe-bottom fixed inset-0 z-[70] flex flex-col bg-paper lg:hidden"
-          >
+      {open ? (
+        <div
+          ref={dialogRef}
+          id="mobile-menu"
+          role="dialog"
+          aria-modal="true"
+          aria-label={t.ui.mobileNav}
+          className="mobile-menu safe-bottom fixed inset-0 z-[70] flex flex-col bg-paper lg:hidden"
+        >
             <div className="shell flex h-[72px] shrink-0 items-center justify-between">
               <span className="text-sm font-semibold tracking-tight">{profile.name}</span>
               <button
@@ -282,9 +296,8 @@ export default function Header() {
                 </a>
               </div>
             </nav>
-          </motion.div>
+          </div>
         ) : null}
-      </AnimatePresence>
     </>
   );
 }

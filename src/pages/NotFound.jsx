@@ -1,5 +1,4 @@
 import { useEffect } from 'react';
-import { Link } from 'react-router-dom';
 import { ArrowLeft, ArrowUpRight } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
 
@@ -26,13 +25,13 @@ export default function NotFound() {
         <p className="mt-6 max-w-lg text-[15px] leading-relaxed text-muted">{copy.text}</p>
 
         <div className="mt-8 flex flex-wrap items-center gap-3">
-          <Link
-            to="/"
+          <a
+            href="/"
             className="inline-flex min-h-[48px] items-center gap-2 rounded-full bg-accent px-6 text-sm font-semibold text-accent-ink transition-colors hover:bg-accent/90"
           >
             <ArrowLeft className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
             {copy.backHome}
-          </Link>
+          </a>
           {t.nav.map((item) => (
             <a
               key={item.href}

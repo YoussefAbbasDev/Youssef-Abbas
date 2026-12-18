@@ -1,5 +1,4 @@
 import { useEffect } from 'react';
-import { useLocation } from 'react-router-dom';
 import Hero from '../components/sections/Hero';
 import Marquee from '../components/ui/Marquee';
 import About from '../components/sections/About';
@@ -24,15 +23,27 @@ const STACK = [
 ];
 
 export default function Home() {
-  const { hash } = useLocation();
-
   useEffect(() => {
-    if (!hash) return undefined;
-    const timer = window.setTimeout(() => {
-      document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: 'instant' });
-    }, 80);
-    return () => window.clearTimeout(timer);
-  }, [hash]);
+    const scrollToHash = () => {
+      const { hash } = window.location;
+      if (!hash) return undefined;
+      return window.setTimeout(() => {
+        document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: 'instant' });
+      }, 80);
+    };
+
+    let timer = scrollToHash();
+    const onHashChange = () => {
+      window.clearTimeout(timer);
+      timer = scrollToHash();
+    };
+    window.addEventListener('hashchange', onHashChange);
+
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener('hashchange', onHashChange);
+    };
+  }, []);
 
   return (
     <main id="main-content" tabIndex={-1} className="relative z-10 outline-none">

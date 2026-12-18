@@ -54,6 +54,18 @@
           animation: none;
         }
       }
+      /* The production build prerenders the English page inside #root.
+         English visitors see it immediately; Arabic visitors (early script
+         sets html[lang]) see the boot ring until React mounts the Arabic UI. */
+      html[lang='ar'] [data-prerender] {
+        display: none;
+      }
+      .boot-ar {
+        display: none;
+      }
+      html[lang='ar'] .boot-ar {
+        display: grid;
+      }
     </style>
 
     <!-- ===================== PRIMARY SEO META TAGS ===================== -->
@@ -68,6 +80,12 @@
     <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4f2ec" />
     <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
     <link rel="ard" type="application/json" href="/.well-known/ard.json" />
+    <link
+      rel="alternate"
+      type="text/markdown"
+      href="/llms.txt"
+      title="LLM-friendly summary"
+    />
 
     <!-- ===================== CANONICAL URL ===================== -->
     <link rel="canonical" href="https://youssef-abbas-portofolio.vercel.app/" />
@@ -87,6 +105,7 @@
     <meta property="og:image:height" content="630" />
     <meta property="og:site_name" content="Youssef Abbas Portfolio" />
     <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="ar_EG" />
 
     <!-- ===================== TWITTER CARD ===================== -->
     <meta name="twitter:card" content="summary_large_image" />
@@ -109,7 +128,10 @@
     <link
       rel="preload"
       as="image"
+      type="image/webp"
       href="/lanyard-hero.webp"
+      imagesrcset="/lanyard-hero-420.webp 420w, /lanyard-hero.webp 760w"
+      imagesizes="(min-width: 1024px) 420px, 760px"
       media="(min-width: 1024px)"
       fetchpriority="high"
     />
@@ -130,12 +152,14 @@
             "url": "https://youssef-abbas-portofolio.vercel.app/",
             "image": "https://youssef-abbas-portofolio.vercel.app/MyPhoto.webp",
             "email": "mailto:youssefabbas722@gmail.com",
+            "telephone": "+201027295412",
             "sameAs": [
               "https://github.com/YoussefAbbasDev",
-              "https://www.instagram.com/y_abbas12/"
+              "https://www.instagram.com/y_abbas12/",
+              "https://wa.me/201027295412"
             ],
             "jobTitle": "Full-Stack Developer",
-            "description": "Full-Stack Developer in Shebin El-Kum, Egypt, building React interfaces, Node.js/Express APIs and MySQL databases.",
+            "description": "Full-Stack Developer in Shebin El-Kum, Menofia, Egypt, building React interfaces, Node.js/Express APIs and MySQL databases. Four live client and product projects, including the SCTE 2025 award-winning Egyptian sign-language translator Shawer.",
             "knowsAbout": [
               "React.js",
               "JavaScript",
@@ -146,8 +170,10 @@
               "Tailwind CSS",
               "Three.js",
               "PHP",
-              "Python"
+              "Python",
+              "Full-Stack Web Development"
             ],
+            "knowsLanguage": ["Arabic", "English"],
             "nationality": { "@type": "Country", "name": "Egypt" },
             "address": {
               "@type": "PostalAddress",
@@ -159,22 +185,68 @@
               { "@type": "CollegeOrUniversity", "name": "Delta Technological University" },
               { "@type": "EducationalOrganization", "name": "WE School for Applied Technology" }
             ],
-            "hasCredential": {
-              "@type": "EducationalOccupationalCredential",
-              "name": "Pearson BTEC International Level 3 Subsidiary Diploma in IT",
-              "credentialCategory": "Diploma",
-              "dateCreated": "2025-08"
-            },
-            "award": "SCTE 2025 National Competition Winner — educational technology",
-            "worksFor": { "@type": "Organization", "name": "Freelance" }
+            "hasCredential": [
+              {
+                "@type": "EducationalOccupationalCredential",
+                "name": "Pearson BTEC International Level 3 Subsidiary Diploma in IT — Distinction",
+                "credentialCategory": "Diploma",
+                "dateCreated": "2025-08",
+                "recognizedBy": { "@type": "Organization", "name": "Pearson" }
+              },
+              {
+                "@type": "EducationalOccupationalCredential",
+                "name": "HTML & CSS Fundamentals",
+                "credentialCategory": "Certificate",
+                "dateCreated": "2023",
+                "recognizedBy": { "@type": "Organization", "name": "MaharaTech" }
+              },
+              {
+                "@type": "EducationalOccupationalCredential",
+                "name": "Python Programming",
+                "credentialCategory": "Certificate",
+                "dateCreated": "2023",
+                "recognizedBy": { "@type": "Organization", "name": "MaharaTech" }
+              },
+              {
+                "@type": "EducationalOccupationalCredential",
+                "name": "JavaScript Fundamentals",
+                "credentialCategory": "Certificate",
+                "dateCreated": "2026",
+                "recognizedBy": { "@type": "Organization", "name": "MaharaTech" }
+              },
+              {
+                "@type": "EducationalOccupationalCredential",
+                "name": "English Diploma",
+                "credentialCategory": "Diploma",
+                "dateCreated": "2025",
+                "recognizedBy": { "@type": "Organization", "name": "UNIX Academy" }
+              },
+              {
+                "@type": "EducationalOccupationalCredential",
+                "name": "Power of AI",
+                "credentialCategory": "Certificate",
+                "dateCreated": "2025",
+                "recognizedBy": { "@type": "Organization", "name": "PlanB" }
+              }
+            ],
+            "award": [
+              "SCTE 2025 National Competition Winner — educational technology, Ministry of Education, Egypt, for Shawer (Egyptian sign-language translator)",
+              "Digitopia 2025 participant — MCIT Egypt, with the SchoolConnect educational platform concept"
+            ],
+            "worksFor": { "@type": "Organization", "name": "Freelance" },
+            "hasOccupation": {
+              "@type": "Occupation",
+              "name": "Full-Stack Developer",
+              "occupationalCategory": "Software Development"
+            }
           },
           {
             "@type": "WebSite",
             "@id": "https://youssef-abbas-portofolio.vercel.app/#website",
             "url": "https://youssef-abbas-portofolio.vercel.app/",
             "name": "Youssef Abbas Portfolio",
-            "description": "Portfolio of Youssef Abbas, Full-Stack Developer.",
-            "inLanguage": "en",
+            "description": "Portfolio of Youssef Abbas, Full-Stack Developer in Egypt: React, Node.js, Express and MySQL projects, experience, credentials and contact.",
+            "inLanguage": ["en", "ar"],
             "publisher": { "@id": "https://youssef-abbas-portofolio.vercel.app/#person" }
           },
           {
@@ -182,9 +254,243 @@
             "@id": "https://youssef-abbas-portofolio.vercel.app/#webpage",
             "url": "https://youssef-abbas-portofolio.vercel.app/",
             "name": "Youssef Abbas — Full-Stack Developer",
+            "description": "Portfolio of Youssef Abbas, a Full-Stack Developer in Shebin El-Kum, Egypt. React interfaces, Node.js/Express APIs and MySQL databases — four live projects, including SCTE 2025 winner Shawer.",
             "isPartOf": { "@id": "https://youssef-abbas-portofolio.vercel.app/#website" },
             "mainEntity": { "@id": "https://youssef-abbas-portofolio.vercel.app/#person" },
-            "inLanguage": "en"
+            "about": { "@id": "https://youssef-abbas-portofolio.vercel.app/#person" },
+            "inLanguage": ["en", "ar"]
+          },
+          {
+            "@type": "Service",
+            "@id": "https://youssef-abbas-portofolio.vercel.app/#service",
+            "name": "Full-Stack Web Development",
+            "serviceType": "Full-Stack Web Development",
+            "description": "End-to-end web product development: React interfaces, Node.js/Express REST APIs, MySQL databases, deployment on Vercel or Hostinger and full handover of code and accounts.",
+            "provider": { "@id": "https://youssef-abbas-portofolio.vercel.app/#person" },
+            "areaServed": { "@type": "Place", "name": "Worldwide (remote)" }
+          },
+          {
+            "@type": "ItemList",
+            "@id": "https://youssef-abbas-portofolio.vercel.app/#projects",
+            "name": "Projects by Youssef Abbas",
+            "numberOfItems": 10,
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "item": {
+                  "@type": "CreativeWork",
+                  "@id": "https://youssef-abbas-portofolio.vercel.app/#project-shawer",
+                  "name": "Shawer",
+                  "url": "https://shawer-3d.vercel.app/",
+                  "image": "https://youssef-abbas-portofolio.vercel.app/projects/shawer.webp",
+                  "description": "Egyptian sign-language translator: a web platform that converts Arabic text into Egyptian sign-language video sequences using dynamic video stitching. Won the SCTE 2025 national competition in educational technology and was presented at Edu Tec Exhibition 2025.",
+                  "keywords": "React, Three.js, PHP, Python, Egyptian sign language, accessibility",
+                  "dateCreated": "2025-06",
+                  "award": "SCTE 2025 National Competition Winner",
+                  "creator": { "@id": "https://youssef-abbas-portofolio.vercel.app/#person" }
+                }
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "item": {
+                  "@type": "CreativeWork",
+                  "@id": "https://youssef-abbas-portofolio.vercel.app/#project-reflecto",
+                  "name": "Reflecto",
+                  "url": "https://reflecto.com.sa/",
+                  "image": "https://youssef-abbas-portofolio.vercel.app/projects/reflecto-800.webp",
+                  "description": "Backend for a Saudi car-detailing company: 10+ relational MySQL tables, customer accounts, bookings, OTP phone verification, protected APIs, Tabby & Tamara payments, loyalty points, warranty documents and admin activity logs.",
+                  "keywords": "Node.js, Express, MySQL, REST APIs, OTP, payments, Tabby, Tamara",
+                  "dateCreated": "2026-03",
+                  "creator": { "@id": "https://youssef-abbas-portofolio.vercel.app/#person" }
+                }
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "item": {
+                  "@type": "CreativeWork",
+                  "@id": "https://youssef-abbas-portofolio.vercel.app/#project-englishtaxo",
+                  "name": "EnglishTaxo",
+                  "url": "https://englishtaxo.com/",
+                  "image": "https://youssef-abbas-portofolio.vercel.app/projects/englishtaxo.webp",
+                  "description": "Full-stack learning platform for an English institute: student and course management for 500+ student records and 20+ courses, progress dashboards, admin CMS and REST APIs with OTP verification.",
+                  "keywords": "React, Node.js, Express, MySQL, LMS, education",
+                  "dateCreated": "2025-12",
+                  "creator": { "@id": "https://youssef-abbas-portofolio.vercel.app/#person" }
+                }
+              },
+              {
+                "@type": "ListItem",
+                "position": 4,
+                "item": {
+                  "@type": "CreativeWork",
+                  "@id": "https://youssef-abbas-portofolio.vercel.app/#project-leaf-doctor",
+                  "name": "Leaf Doctor",
+                  "url": "https://leaf-doctor-front.vercel.app/",
+                  "image": "https://youssef-abbas-portofolio.vercel.app/projects/leaf-doc.webp",
+                  "description": "AI plant-disease assistant: a web app that reads a photo of a plant leaf, returns a disease diagnosis and suggests treatment, with a React interface and Express backend.",
+                  "keywords": "React, Node.js, Express, AI, image classification, agriculture",
+                  "dateCreated": "2025-12",
+                  "creator": { "@id": "https://youssef-abbas-portofolio.vercel.app/#person" }
+                }
+              },
+              {
+                "@type": "ListItem",
+                "position": 5,
+                "item": {
+                  "@type": "CreativeWork",
+                  "@id": "https://youssef-abbas-portofolio.vercel.app/#project-islamic-platform",
+                  "name": "Islamic Platform",
+                  "url": "https://eslamic-jade.vercel.app/",
+                  "image": "https://youssef-abbas-portofolio.vercel.app/projects/eslamic.webp",
+                  "description": "Islamic companion web app: Quran with audio recitation and verse-by-verse tafsir, hadith collections, duas, prayer times, quizzes and tasbeeh.",
+                  "keywords": "React, REST APIs, JavaScript, Quran, hadith, prayer times",
+                  "creator": { "@id": "https://youssef-abbas-portofolio.vercel.app/#person" }
+                }
+              },
+              {
+                "@type": "ListItem",
+                "position": 6,
+                "item": {
+                  "@type": "CreativeWork",
+                  "@id": "https://youssef-abbas-portofolio.vercel.app/#project-ramadan-challenge",
+                  "name": "Ramadan Challenge",
+                  "url": "https://ramadan-site-six.vercel.app/",
+                  "image": "https://youssef-abbas-portofolio.vercel.app/projects/ramadan-site.webp",
+                  "description": "Ramadan companion web app that sets a daily challenge and lets users track prayers and progress through the month.",
+                  "keywords": "React, JavaScript, Ramadan, habit tracker",
+                  "creator": { "@id": "https://youssef-abbas-portofolio.vercel.app/#person" }
+                }
+              },
+              {
+                "@type": "ListItem",
+                "position": 7,
+                "item": {
+                  "@type": "CreativeWork",
+                  "@id": "https://youssef-abbas-portofolio.vercel.app/#project-masertak",
+                  "name": "Masertak",
+                  "url": "https://masertak.vercel.app/",
+                  "image": "https://youssef-abbas-portofolio.vercel.app/projects/masertak.webp",
+                  "description": "Scholarship guidance platform: official website for an organisation that trains and guides students through applications for international scholarships and educational opportunities.",
+                  "keywords": "React, JavaScript, scholarships, education",
+                  "creator": { "@id": "https://youssef-abbas-portofolio.vercel.app/#person" }
+                }
+              },
+              {
+                "@type": "ListItem",
+                "position": 8,
+                "item": {
+                  "@type": "CreativeWork",
+                  "@id": "https://youssef-abbas-portofolio.vercel.app/#project-evolve-nova",
+                  "name": "Evolve Nova",
+                  "url": "https://evolve-nova.vercel.app/",
+                  "image": "https://youssef-abbas-portofolio.vercel.app/projects/evolvo.webp",
+                  "description": "Website for a training company that runs courses and professional development programmes.",
+                  "keywords": "React, JavaScript, training, corporate website",
+                  "creator": { "@id": "https://youssef-abbas-portofolio.vercel.app/#person" }
+                }
+              },
+              {
+                "@type": "ListItem",
+                "position": 9,
+                "item": {
+                  "@type": "CreativeWork",
+                  "@id": "https://youssef-abbas-portofolio.vercel.app/#project-msarweb",
+                  "name": "MsarWeb",
+                  "url": "https://msar-web.vercel.app/",
+                  "image": "https://youssef-abbas-portofolio.vercel.app/projects/msarweb.webp",
+                  "description": "Corporate portfolio for a software development company, showcasing its services, projects and identity. Built from scratch during a front-end internship at MsarWeb.",
+                  "keywords": "HTML, CSS, JavaScript, corporate portfolio",
+                  "creator": { "@id": "https://youssef-abbas-portofolio.vercel.app/#person" }
+                }
+              },
+              {
+                "@type": "ListItem",
+                "position": 10,
+                "item": {
+                  "@type": "CreativeWork",
+                  "@id": "https://youssef-abbas-portofolio.vercel.app/#project-hekaya-farakha",
+                  "name": "Hekaya Farakha",
+                  "url": "https://resturant-brand.vercel.app/",
+                  "image": "https://youssef-abbas-portofolio.vercel.app/projects/hekaya-farakha.webp",
+                  "description": "Modern Egyptian restaurant website with an interactive menu, offers, product details and direct WhatsApp ordering.",
+                  "keywords": "React, JavaScript, CSS, restaurant, menu, WhatsApp ordering",
+                  "creator": { "@id": "https://youssef-abbas-portofolio.vercel.app/#person" }
+                }
+              }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://youssef-abbas-portofolio.vercel.app/#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How do we start a project?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Send me a message on WhatsApp or email with a rough idea of what you need. We'll talk it through, agree on the scope and the timeline, and take it from there."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How long does a project take?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "It depends on what we're building. Once I understand the scope, I'll give you a realistic timeline before any work starts."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What do you build with?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Mostly React on the front end, Node.js and Express on the back end, and MySQL for data. I also work with PHP, Python and Three.js when a project calls for them."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Do you work on existing websites or only new ones?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Both. I can build something from scratch, or step into an existing codebase to fix, extend or rebuild parts of it."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can you help with the domain and hosting?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. I deploy on services like Vercel or Hostinger and help you connect your own domain, so the site goes live on an address you own."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Do you work with clients outside Egypt?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. I work remotely with clients anywhere, and most of the conversation happens over WhatsApp, email or a quick call."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Who owns the code and accounts when the project is done?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "You do. The code, the domain, the hosting and any third-party accounts are handed over to you at launch."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Do you stay available after launch?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. We can agree on support after launch for fixes and small changes, so the site keeps working the way it should."
+                }
+              }
+            ]
           }
         ]
       }

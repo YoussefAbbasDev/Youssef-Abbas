@@ -16,6 +16,8 @@ import Magnetic from '../ui/Magnetic';
 
 const Lanyard = lazy(() => import('../Lanyard/Lanyard'));
 
+const useIsomorphicLayoutEffect = typeof window !== 'undefined' ? useLayoutEffect : useEffect;
+
 const LanyardSkeleton = () => (
   <div className="relative h-full w-full" aria-hidden="true">
     <div className="absolute left-1/2 top-0 h-[25%] w-1.5 -translate-x-1/2 animate-pulse rounded-b bg-line/60 motion-reduce:animate-none" />
@@ -31,7 +33,7 @@ export default function Hero() {
   const [showBadge, setShowBadge] = useState(false);
   const heroRef = useRef(null);
 
-  useLayoutEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     const query = window.matchMedia('(min-width: 1024px)');
     const update = () => setShowBadge(query.matches);
     update();
@@ -39,8 +41,11 @@ export default function Hero() {
     return () => query.removeEventListener('change', update);
   }, []);
 
-  useLayoutEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     if (prefersReducedMotion()) return undefined;
+    // In production the hero markup is already in the HTML, so running the
+    // intro again would hide then replay it (hurts LCP and looks like a flash).
+    if (typeof window !== 'undefined' && window.__PRERENDERED__) return undefined;
 
     const scope = heroRef.current;
     if (!scope) return undefined;
@@ -138,11 +143,13 @@ export default function Hero() {
                 >
                   <img
                     src="/lanyard-hero.webp"
+                    srcSet="/lanyard-hero-420.webp 420w, /lanyard-hero.webp 760w"
+                    sizes="(min-width: 1024px) 420px, 760px"
                     alt=""
                     width="760"
                     height="1514"
                     loading="eager"
-                    fetchPriority="high"
+                    fetchpriority="high"
                     decoding="async"
                     className="h-[80vh] w-auto max-w-full object-contain object-top drop-shadow-[0_28px_60px_rgba(0,0,0,0.35)] transition-transform duration-700 ease-out-expo group-hover:scale-[1.02]"
                   />

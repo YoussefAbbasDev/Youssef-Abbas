@@ -16,6 +16,12 @@
 - GitHub: https://github.com/YoussefAbbasDev
 - Instagram: https://www.instagram.com/y_abbas12/
 
+## Services
+- Full-stack web development: React interfaces, Node.js/Express REST APIs and MySQL database design, delivered end to end.
+- Client platforms: booking systems, learning platforms, dashboards, admin CMS, OTP authentication and payment integrations (Tabby, Tamara).
+- Deployment and handover: Vercel or Hostinger, custom domain setup, with code, domain and accounts handed over at launch.
+- Engagement: freelance projects and full-time roles, remote worldwide (based in Egypt, UTC+2).
+
 ## Selected Work
 - [Shawer](https://shawer-3d.vercel.app/) — Jun 2025–Present. Egyptian sign-language translator that converts text into sign-language video sequences with dynamic video stitching. React, Three.js, PHP, Python. Won SCTE 2025 national competition; presented at Edu Tec Exhibition 2025.
 - [Reflecto](https://reflecto.com.sa/) — Mar–Apr 2026. Backend for a Saudi car-detailing company: 10+ MySQL tables, OTP verification, protected APIs, Tabby & Tamara payments, loyalty points, warranty documents, admin activity logs. Node.js, Express, MySQL. Client project.

@@ -1,5 +1,4 @@
-import { useEffect } from 'react';
-import { Route, Routes, useLocation } from 'react-router-dom';
+import { useEffect, useState } from 'react';
 import { Analytics } from '@vercel/analytics/react';
 import Background from './components/layout/Background';
 import ScrollProgress from './components/layout/ScrollProgress';
@@ -9,10 +8,8 @@ import Home from './pages/Home';
 import NotFound from './pages/NotFound';
 import { useLanguage } from './contexts/LanguageContext';
 
-function DocumentMeta() {
+function DocumentMeta({ isHome }) {
   const { t } = useLanguage();
-  const { pathname } = useLocation();
-  const isHome = pathname === '/';
 
   useEffect(() => {
     document.title = isHome ? t.meta.title : t.meta.notFoundTitle;
@@ -22,6 +19,11 @@ function DocumentMeta() {
 
     const ogLocale = document.querySelector('meta[property="og:locale"]');
     if (ogLocale) ogLocale.setAttribute('content', t.meta.ogLocale);
+
+    const ogLocaleAlternate = document.querySelector('meta[property="og:locale:alternate"]');
+    if (ogLocaleAlternate) {
+      ogLocaleAlternate.setAttribute('content', t.meta.ogLocale === 'ar_EG' ? 'en_US' : 'ar_EG');
+    }
   }, [t, isHome]);
 
   return null;
@@ -29,10 +31,20 @@ function DocumentMeta() {
 
 function App() {
   const { t } = useLanguage();
+  const [pathname, setPathname] = useState(() =>
+    typeof window === 'undefined' ? '/' : window.location.pathname,
+  );
+  const isHome = pathname === '/';
+
+  useEffect(() => {
+    const onPopState = () => setPathname(window.location.pathname);
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
 
   return (
     <div className="relative min-h-screen overflow-x-clip">
-      <DocumentMeta />
+      <DocumentMeta isHome={isHome} />
 
       <a
         href="#main-content"
@@ -43,14 +55,11 @@ function App() {
 
       <Background />
       <ScrollProgress />
-      <Header />
+      <Header onHome={isHome} />
 
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="*" element={<NotFound />} />
-      </Routes>
+      {isHome ? <Home /> : <NotFound />}
 
-      <Footer />
+      <Footer onHome={isHome} />
       <Analytics />
     </div>
   );
