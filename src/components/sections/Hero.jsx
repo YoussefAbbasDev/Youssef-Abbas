@@ -17,8 +17,10 @@ import Magnetic from '../ui/Magnetic';
 const Lanyard = lazy(() => import('../Lanyard/Lanyard'));
 
 const LanyardSkeleton = () => (
-  <div className="flex h-full w-full items-center justify-center" aria-hidden="true">
-    <div className="mt-[40vh] h-36 w-36 animate-pulse rounded-full border border-accent/20 bg-accent/10" />
+  <div className="relative h-full w-full" aria-hidden="true">
+    <div className="absolute left-1/2 top-0 h-[25%] w-1.5 -translate-x-1/2 animate-pulse rounded-b bg-line/60 motion-reduce:animate-none" />
+    <div className="absolute left-1/2 top-[21%] h-[7%] w-5 -translate-x-1/2 animate-pulse rounded-full bg-line/60 motion-reduce:animate-none" />
+    <div className="absolute left-1/2 top-[51.9%] aspect-[5/7] w-[83%] -translate-x-1/2 -translate-y-1/2 animate-pulse rounded-2xl border border-line bg-surface/80 shadow-[0_28px_60px_rgba(0,0,0,0.22)] motion-reduce:animate-none" />
   </div>
 );
 

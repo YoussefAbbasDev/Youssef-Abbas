@@ -1,4 +1,5 @@
 import { ArrowUpRight, Lock } from 'lucide-react';
+import SmartImage from './SmartImage';
 
 export default function ProjectCard({ project, index }) {
   const { title, subtitle, description, stack, demoUrl, codeUrl, image, imageAlt, client } =
@@ -13,11 +14,9 @@ export default function ProjectCard({ project, index }) {
         className="relative block aspect-[16/10] overflow-hidden bg-line/20"
         aria-label={`Open ${title} live site`}
       >
-        <img
+        <SmartImage
           src={image}
           alt={imageAlt}
-          loading="lazy"
-          decoding="async"
           className="h-full w-full object-cover transition-transform duration-700 ease-out-expo group-hover:scale-[1.04]"
         />
         <div

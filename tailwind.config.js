@@ -40,11 +40,16 @@ export default {
           '0%, 100%': { opacity: '0.5' },
           '50%': { opacity: '1' },
         },
+        imgIn: {
+          from: { opacity: '0' },
+          to: { opacity: '1' },
+        },
       },
       animation: {
         marquee: 'marquee 38s linear infinite',
         float: 'float 7s ease-in-out infinite',
         'pulse-soft': 'pulseSoft 2.4s ease-in-out infinite',
+        'img-in': 'imgIn 0.5s ease-out both',
       },
     },
   },

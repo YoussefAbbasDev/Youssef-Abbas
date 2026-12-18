@@ -4,6 +4,7 @@ import { profile } from '../../data/profile';
 import { education } from '../../data/experience';
 import { gsap, prefersReducedMotion } from '../../lib/gsap';
 import SectionHeading from '../ui/SectionHeading';
+import SmartImage from '../ui/SmartImage';
 import Reveal from '../ui/Reveal';
 
 export default function About() {
@@ -75,14 +76,12 @@ export default function About() {
                 aria-hidden="true"
               />
               <div className="relative aspect-[4/5] overflow-hidden border border-line bg-surface">
-                <img
+                <SmartImage
                   ref={imageRef}
                   src="/MyPhoto.webp"
                   alt={`${profile.name}, ${profile.role}`}
                   width="600"
                   height="600"
-                  loading="lazy"
-                  decoding="async"
                   className="h-full w-full scale-[1.14] object-cover object-center"
                 />
                 <div

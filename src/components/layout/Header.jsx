@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUpRight, Menu, Moon, Sun, X } from 'lucide-react';
+import { useLocation } from 'react-router-dom';
 import { navItems, profile } from '../../data/profile';
 import { useTheme } from '../../contexts/ThemeContext';
 
@@ -9,6 +10,9 @@ export default function Header() {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState('');
   const { theme, toggleTheme } = useTheme();
+  const { pathname } = useLocation();
+  const onHome = pathname === '/';
+  const resolveHref = (href) => (onHome ? href : `/${href}`);
   const closeRef = useRef(null);
   const menuButtonRef = useRef(null);
   const dialogRef = useRef(null);
@@ -114,7 +118,7 @@ export default function Header() {
       >
         <div className="shell flex h-[72px] items-center justify-between gap-4">
           <a
-            href="#home"
+            href={resolveHref('#home')}
             className="group flex items-center gap-2.5 rounded-lg"
             aria-label={`${profile.name} — home`}
           >
@@ -134,7 +138,7 @@ export default function Header() {
             {navItems.map((item) => (
               <a
                 key={item.href}
-                href={item.href}
+                href={resolveHref(item.href)}
                 aria-current={active === item.href ? 'true' : undefined}
                 className={`relative rounded-full px-4 py-2 text-sm font-medium transition-colors duration-300 ${
                   active === item.href ? 'text-accent' : 'text-muted hover:text-ink'
@@ -164,7 +168,7 @@ export default function Header() {
             </button>
 
             <a
-              href="#contact"
+              href={resolveHref('#contact')}
               className="hidden min-h-[40px] items-center gap-1.5 rounded-full bg-ink px-5 text-sm font-semibold text-paper transition-colors duration-300 hover:bg-accent hover:text-accent-ink sm:inline-flex"
             >
               Let&apos;s talk
@@ -218,7 +222,7 @@ export default function Header() {
                 {navItems.map((item, index) => (
                   <li key={item.href} className="border-b border-line last:border-0">
                     <a
-                      href={item.href}
+                      href={resolveHref(item.href)}
                       onClick={() => setOpen(false)}
                       className="flex items-baseline justify-between gap-4 py-5 text-4xl font-semibold tracking-tightest transition-colors hover:text-accent sm:text-5xl"
                     >

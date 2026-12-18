@@ -3,6 +3,7 @@ import { ArrowUpRight, Lock, Trophy } from 'lucide-react';
 import { featuredProjects } from '../../data/projects';
 import { gsap, prefersReducedMotion } from '../../lib/gsap';
 import SectionHeading from '../ui/SectionHeading';
+import SmartImage from '../ui/SmartImage';
 import Reveal from '../ui/Reveal';
 
 const host = (url) => {
@@ -45,12 +46,10 @@ function FeaturedProject({ project, index }) {
             />
           </div>
           <div className="relative aspect-[16/10] overflow-hidden bg-line/20">
-            <img
+            <SmartImage
               data-work-image
               src={project.image}
               alt={project.imageAlt}
-              loading="lazy"
-              decoding="async"
               className="h-full w-full scale-[1.1] object-cover"
             />
             <div

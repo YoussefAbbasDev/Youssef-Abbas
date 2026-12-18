@@ -34,10 +34,28 @@ export default function Lanyard({ position = [0, 0, 30], gravity = [0, -40, 0], 
   );
 }
 
+// Geometry landmarks on card.glb, expressed in the card rigid-body's local space
+// (the visual group is offset -1.2 and scaled 2.8, so these are derived from its bounds).
+const CARD_VISUAL_CENTER_Y = 0.176; // centre of the 2.8-unit-tall card
+const CARD_CLIP_Y = 2.1; // top ring of the clip, where the strap actually attaches
+const REST_VISUAL_Y = -0.09; // poster card centre in world space at the tuned camera
+const CARD_BODY_REST_Y = REST_VISUAL_Y - CARD_VISUAL_CENTER_Y;
+
 function Band({ maxSpeed = 50, minSpeed = 0, anchorY = 4 }) {
   const band = useRef(), fixed = useRef(), j1 = useRef(), j2 = useRef(), j3 = useRef(), card = useRef();
   const vec = new THREE.Vector3(), ang = new THREE.Vector3(), rot = new THREE.Vector3(), dir = new THREE.Vector3();
   const segmentProps = { type: 'dynamic', canSleep: true, colliders: false, angularDamping: 4, linearDamping: 4 };
+
+  // Start already hanging at rest (rope taut, card on the poster's position) so the
+  // card never visibly drops from the mount when the scene boots.
+  const ropeLength = Math.max(0.4, anchorY - (CARD_BODY_REST_Y + CARD_CLIP_Y));
+  const seg = ropeLength / 3;
+  const rest = {
+    j1: [-0.012, -seg, 0],
+    j2: [0.016, -2 * seg, 0],
+    j3: [-0.012, -3 * seg, 0],
+    card: [0.012, -ropeLength - CARD_CLIP_Y, 0],
+  };
 
   const { nodes, materials } = useGLTF(cardGLB);
   const texture = useTexture(lanyard);
@@ -46,10 +64,10 @@ function Band({ maxSpeed = 50, minSpeed = 0, anchorY = 4 }) {
   const [hovered, hover] = useState(false);
   const [isSmall, setIsSmall] = useState(() => typeof window !== 'undefined' && window.innerWidth < 1024);
 
-  useRopeJoint(fixed, j1, [[0, 0, 0], [0, 0, 0], 1]);
-  useRopeJoint(j1, j2, [[0, 0, 0], [0, 0, 0], 1]);
-  useRopeJoint(j2, j3, [[0, 0, 0], [0, 0, 0], 1]);
-  useSphericalJoint(j3, card, [[0, 0, 0], [0, 1.50, 0]]);
+  useRopeJoint(fixed, j1, [[0, 0, 0], [0, 0, 0], seg]);
+  useRopeJoint(j1, j2, [[0, 0, 0], [0, 0, 0], seg]);
+  useRopeJoint(j2, j3, [[0, 0, 0], [0, 0, 0], seg]);
+  useSphericalJoint(j3, card, [[0, 0, 0], [0, CARD_CLIP_Y, 0]]);
 
   useEffect(() => {
     if (hovered) {
@@ -98,16 +116,16 @@ function Band({ maxSpeed = 50, minSpeed = 0, anchorY = 4 }) {
     <>
       <group position={[0, anchorY, 0]} className="group">
         <RigidBody ref={fixed} {...segmentProps} type="fixed" />
-        <RigidBody position={[0.5, 0, 0]} ref={j1} {...segmentProps}>
+        <RigidBody position={rest.j1} ref={j1} {...segmentProps}>
           <BallCollider args={[0.1]} />
         </RigidBody>
-        <RigidBody position={[1, 0, 0]} ref={j2} {...segmentProps}>
+        <RigidBody position={rest.j2} ref={j2} {...segmentProps}>
           <BallCollider args={[0.1]} />
         </RigidBody>
-        <RigidBody position={[1.5, 0, 0]} ref={j3} {...segmentProps}>
+        <RigidBody position={rest.j3} ref={j3} {...segmentProps}>
           <BallCollider args={[0.1]} />
         </RigidBody>
-        <RigidBody position={[2, 0, 0]} ref={card} {...segmentProps} type={dragged ? 'kinematicPosition' : 'dynamic'}>
+        <RigidBody position={rest.card} ref={card} {...segmentProps} type={dragged ? 'kinematicPosition' : 'dynamic'}>
           <CuboidCollider args={[0.8, 1.125, 0.01]} />
           <group
             scale={2.8}

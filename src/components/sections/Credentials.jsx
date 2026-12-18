@@ -1,6 +1,7 @@
 import { ArrowUpRight, Trophy } from 'lucide-react';
 import { awards, certificates, languages } from '../../data/credentials';
 import SectionHeading from '../ui/SectionHeading';
+import SmartImage from '../ui/SmartImage';
 import Reveal from '../ui/Reveal';
 
 export default function Credentials() {
@@ -32,11 +33,9 @@ export default function Credentials() {
                   aria-label={`View ${award.title} credential`}
                   className="relative block aspect-[16/8] overflow-hidden bg-line/20"
                 >
-                  <img
+                  <SmartImage
                     src={award.image}
                     alt={`${award.title} certificate`}
-                    loading="lazy"
-                    decoding="async"
                     className="h-full w-full object-cover transition-transform duration-700 ease-out-expo group-hover:scale-[1.04]"
                   />
                   <div
@@ -97,11 +96,9 @@ export default function Credentials() {
                   aria-label={`View ${certificate.title} certificate from ${certificate.issuer}`}
                   className="relative block aspect-[16/11] overflow-hidden bg-line/20"
                 >
-                  <img
+                  <SmartImage
                     src={certificate.image}
                     alt={`${certificate.title} certificate from ${certificate.issuer}`}
-                    loading="lazy"
-                    decoding="async"
                     className="h-full w-full object-cover transition-transform duration-700 ease-out-expo group-hover:scale-[1.04]"
                   />
                 </a>

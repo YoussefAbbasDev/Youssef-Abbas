@@ -71,15 +71,15 @@ export default function Contact() {
     <section id="contact" className="section overflow-x-clip border-t border-line">
       <div className="shell">
         <SectionHeading
-          index="05"
+          index="06"
           label="Contact"
           title={
             <>
               Let&apos;s build something that <span className="text-accent">ships</span>.
             </>
           }
-          description="A project, a role, or a question — email is the fastest way to reach me."
-          from="right"
+          description="A project, a role, or a question — message me on WhatsApp or send the form below."
+          from="left"
         />
 
         <div className="mt-14 grid gap-12 lg:mt-20 lg:grid-cols-12 lg:gap-16">
@@ -92,18 +92,29 @@ export default function Contact() {
               >
                 {profile.email}
               </a>
-              <button
-                type="button"
-                onClick={copyEmail}
-                className="mt-4 inline-flex items-center gap-2 rounded-full border border-line px-4 py-2 text-xs font-semibold text-muted transition-colors hover:border-accent hover:text-accent"
-              >
-                {copied ? (
-                  <Check className="h-3.5 w-3.5" aria-hidden="true" />
-                ) : (
-                  <Copy className="h-3.5 w-3.5" aria-hidden="true" />
-                )}
-                {copied ? 'Copied' : 'Copy email'}
-              </button>
+              <div className="mt-4 flex flex-wrap items-center gap-3">
+                <button
+                  type="button"
+                  onClick={copyEmail}
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-line px-4 text-xs font-semibold text-muted transition-colors hover:border-accent hover:text-accent"
+                >
+                  {copied ? (
+                    <Check className="h-3.5 w-3.5" aria-hidden="true" />
+                  ) : (
+                    <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                  )}
+                  {copied ? 'Copied' : 'Copy email'}
+                </button>
+                <a
+                  href={profile.whatsapp}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-accent px-5 text-sm font-semibold text-accent-ink transition-colors hover:bg-accent/90"
+                >
+                  <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                  Chat on WhatsApp
+                </a>
+              </div>
             </Reveal>
 
             <Reveal delay={0.08} x={-32} className="mt-10 grid gap-x-8 gap-y-6 sm:grid-cols-2">
@@ -115,18 +126,6 @@ export default function Contact() {
                 >
                   <Phone className="h-4 w-4 text-accent" aria-hidden="true" />
                   {profile.phone}
-                </a>
-              </div>
-              <div className="border-t border-line pt-4">
-                <p className="eyebrow">WhatsApp</p>
-                <a
-                  href={profile.whatsapp}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-2 flex items-center gap-2 text-sm transition-colors hover:text-accent"
-                >
-                  <MessageCircle className="h-4 w-4 text-accent" aria-hidden="true" />
-                  Chat directly
                 </a>
               </div>
               <div className="border-t border-line pt-4">
@@ -145,6 +144,10 @@ export default function Contact() {
                   </span>
                   {profile.availability}
                 </p>
+              </div>
+              <div className="border-t border-line pt-4">
+                <p className="eyebrow">Reply time</p>
+                <p className="mt-2 text-sm">Usually within a day</p>
               </div>
             </Reveal>
 
@@ -197,7 +200,7 @@ export default function Contact() {
                 <input
                   type="hidden"
                   name="subject"
-                  value="New message from youssef-abbas-portofolio.vercel.app"
+                  value="New message from your portfolio"
                 />
                 <input
                   type="checkbox"

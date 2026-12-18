@@ -1,13 +1,18 @@
 import { ArrowUp, ArrowUpRight } from 'lucide-react';
+import { useLocation } from 'react-router-dom';
 import { navItems, profile } from '../../data/profile';
 
 export default function Footer() {
+  const { pathname } = useLocation();
+  const onHome = pathname === '/';
+  const resolveHref = (href) => (onHome ? href : `/${href}`);
+
   return (
     <footer className="relative z-10 border-t border-line">
       <div className="shell py-12 sm:py-16">
         <div className="grid gap-10 md:grid-cols-12">
           <div className="md:col-span-6">
-            <a href="#home" className="inline-flex items-center gap-3">
+            <a href={resolveHref('#home')} className="inline-flex items-center gap-3">
               <img
                 src="/logo-64.png"
                 alt=""
@@ -35,7 +40,7 @@ export default function Footer() {
             <ul className="mt-4 space-y-2.5 text-sm">
               {navItems.map((item) => (
                 <li key={item.href}>
-                  <a href={item.href} className="text-muted transition-colors hover:text-accent">
+                  <a href={resolveHref(item.href)} className="text-muted transition-colors hover:text-accent">
                     {item.label}
                   </a>
                 </li>
@@ -98,7 +103,7 @@ export default function Footer() {
               React · Tailwind · GSAP
             </p>
             <a
-              href="#home"
+              href={resolveHref('#home')}
               className="inline-flex items-center gap-1.5 transition-colors hover:text-accent"
             >
               Back to top

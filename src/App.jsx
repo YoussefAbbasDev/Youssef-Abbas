@@ -1,9 +1,11 @@
 import { Route, Routes } from 'react-router-dom';
+import { Analytics } from '@vercel/analytics/react';
 import Background from './components/layout/Background';
 import ScrollProgress from './components/layout/ScrollProgress';
 import Header from './components/layout/Header';
 import Footer from './components/layout/Footer';
 import Home from './pages/Home';
+import NotFound from './pages/NotFound';
 
 function App() {
   return (
@@ -21,9 +23,11 @@ function App() {
 
       <Routes>
         <Route path="/" element={<Home />} />
+        <Route path="*" element={<NotFound />} />
       </Routes>
 
       <Footer />
+      <Analytics />
     </div>
   );
 }

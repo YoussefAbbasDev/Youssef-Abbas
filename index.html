@@ -24,6 +24,35 @@
       })();
     </script>
 
+    <style>
+      .boot {
+        display: grid;
+        min-height: 100svh;
+        place-items: center;
+      }
+      .boot-ring {
+        width: 36px;
+        height: 36px;
+        border-radius: 999px;
+        border: 2px solid rgba(127, 127, 127, 0.25);
+        border-top-color: rgb(11, 122, 106);
+        animation: bootSpin 0.8s linear infinite;
+      }
+      .dark .boot-ring {
+        border-top-color: rgb(61, 220, 192);
+      }
+      @keyframes bootSpin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .boot-ring {
+          animation: none;
+        }
+      }
+    </style>
+
     <!-- ===================== PRIMARY SEO META TAGS ===================== -->
     <title>Youssef Abbas — Full-Stack Developer | React, Node.js & MySQL</title>
     <meta
@@ -160,7 +189,7 @@
   </head>
 
   <body>
-    <div id="root"></div>
+    <div id="root"><div class="boot" aria-hidden="true"><div class="boot-ring"></div></div></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
