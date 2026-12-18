@@ -1,10 +1,13 @@
 import { useEffect, useRef } from 'react';
-import { moreProjects } from '../../data/projects';
+import { useLanguage } from '../../contexts/LanguageContext';
 import { gsap, prefersReducedMotion } from '../../lib/gsap';
 import ProjectCard from '../ui/ProjectCard';
 import Reveal from '../ui/Reveal';
 
 export default function MoreWork() {
+  const { t, isRtl } = useLanguage();
+  const copy = t.moreWork;
+  const projects = t.projects.filter((project) => !project.featured);
   const sectionRef = useRef(null);
 
   useEffect(() => {
@@ -12,9 +15,10 @@ export default function MoreWork() {
     const section = sectionRef.current;
     if (!section) return undefined;
 
+    const sign = isRtl ? -1 : 1;
     const ctx = gsap.context(() => {
       gsap.utils.toArray('[data-more-drift]').forEach((card) => {
-        const dir = card.dataset.moreDrift === 'a' ? 1 : -1;
+        const dir = (card.dataset.moreDrift === 'a' ? 1 : -1) * sign;
 
         gsap.fromTo(
           card,
@@ -34,7 +38,7 @@ export default function MoreWork() {
     }, section);
 
     return () => ctx.revert();
-  }, []);
+  }, [isRtl]);
 
   return (
     <section
@@ -48,21 +52,19 @@ export default function MoreWork() {
           className="flex flex-col gap-4 border-t border-line pt-10 sm:flex-row sm:items-end sm:justify-between"
         >
           <div>
-            <p className="eyebrow">More work</p>
+            <p className="eyebrow">{copy.eyebrow}</p>
             <h2
               id="more-work-heading"
               className="mt-3 text-3xl font-semibold tracking-tightest sm:text-4xl"
             >
-              Other things I&apos;ve shipped.
+              {copy.title}
             </h2>
           </div>
-          <p className="max-w-sm text-sm leading-relaxed text-muted">
-            Smaller builds, client sites and experiments — each one live and clickable.
-          </p>
+          <p className="max-w-sm text-sm leading-relaxed text-muted">{copy.description}</p>
         </Reveal>
 
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {moreProjects.map((project, index) => (
+          {projects.map((project, index) => (
             <Reveal
               key={project.slug}
               delay={(index % 3) * 0.05}

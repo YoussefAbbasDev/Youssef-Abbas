@@ -1,9 +1,11 @@
 import { ArrowUp, ArrowUpRight } from 'lucide-react';
 import { useLocation } from 'react-router-dom';
-import { navItems, profile } from '../../data/profile';
+import { useLanguage } from '../../contexts/LanguageContext';
 
 export default function Footer() {
   const { pathname } = useLocation();
+  const { t } = useLanguage();
+  const { profile, footer, nav } = t;
   const onHome = pathname === '/';
   const resolveHref = (href) => (onHome ? href : `/${href}`);
 
@@ -23,22 +25,21 @@ export default function Footer() {
               <span className="text-lg font-semibold tracking-tight">{profile.name}</span>
             </a>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted">
-              {profile.role} based in {profile.location}. Building products from the interface down
-              to the database.
+              {footer.blurb(profile.role, profile.location)}
             </p>
             <a
               href={`mailto:${profile.email}`}
               className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-accent link-underline"
             >
-              {profile.email}
-              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              <span dir="ltr">{profile.email}</span>
+              <ArrowUpRight className="h-4 w-4 rtl:-scale-x-100" aria-hidden="true" />
             </a>
           </div>
 
           <div className="md:col-span-3">
-            <p className="eyebrow">Navigate</p>
+            <p className="eyebrow">{footer.navigate}</p>
             <ul className="mt-4 space-y-2.5 text-sm">
-              {navItems.map((item) => (
+              {nav.map((item) => (
                 <li key={item.href}>
                   <a href={resolveHref(item.href)} className="text-muted transition-colors hover:text-accent">
                     {item.label}
@@ -49,7 +50,7 @@ export default function Footer() {
           </div>
 
           <div className="md:col-span-3">
-            <p className="eyebrow">Elsewhere</p>
+            <p className="eyebrow">{footer.elsewhere}</p>
             <ul className="mt-4 space-y-2.5 text-sm">
               <li>
                 <a
@@ -87,7 +88,7 @@ export default function Footer() {
                   download
                   className="text-muted transition-colors hover:text-accent"
                 >
-                  Download CV
+                  {footer.downloadCv}
                 </a>
               </li>
             </ul>
@@ -95,9 +96,7 @@ export default function Footer() {
         </div>
 
         <div className="mt-12 flex flex-col gap-4 border-t border-line pt-6 text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
-          <p>
-            © {new Date().getFullYear()} {profile.name}. All rights reserved.
-          </p>
+          <p>{footer.rights(new Date().getFullYear(), profile.name)}</p>
           <div className="flex items-center gap-5">
             <p className="font-mono text-[10px] uppercase tracking-[0.16em]">
               React · Tailwind · GSAP
@@ -106,7 +105,7 @@ export default function Footer() {
               href={resolveHref('#home')}
               className="inline-flex items-center gap-1.5 transition-colors hover:text-accent"
             >
-              Back to top
+              {footer.backToTop}
               <ArrowUp className="h-3.5 w-3.5" aria-hidden="true" />
             </a>
           </div>

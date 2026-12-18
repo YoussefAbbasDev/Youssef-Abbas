@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { useLanguage } from '../../contexts/LanguageContext';
 import { gsap, prefersReducedMotion } from '../../lib/gsap';
 
 export default function Reveal({
@@ -11,6 +12,7 @@ export default function Reveal({
   as: Tag = 'div',
 }) {
   const ref = useRef(null);
+  const { isRtl } = useLanguage();
 
   useEffect(() => {
     const el = ref.current;
@@ -18,7 +20,7 @@ export default function Reveal({
 
     const ctx = gsap.context(() => {
       gsap.from(el, {
-        x,
+        x: isRtl ? -x : x,
         y,
         autoAlpha: 0,
         duration,
@@ -33,7 +35,7 @@ export default function Reveal({
     }, el);
 
     return () => ctx.revert();
-  }, [x, y, delay, duration]);
+  }, [x, y, delay, duration, isRtl]);
 
   return (
     <Tag ref={ref} className={className}>

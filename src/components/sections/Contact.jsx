@@ -13,15 +13,17 @@ import {
   Phone,
   Send,
 } from 'lucide-react';
-import { profile } from '../../data/profile';
+import { useLanguage } from '../../contexts/LanguageContext';
 import SectionHeading from '../ui/SectionHeading';
 import Reveal from '../ui/Reveal';
 
 const inputClass = 'field';
 
 export default function Contact() {
+  const { t } = useLanguage();
+  const { profile, contact: copy } = t;
   const [status, setStatus] = useState('idle');
-  const [message, setMessage] = useState('');
+  const [errorText, setErrorText] = useState('');
   const [copied, setCopied] = useState(false);
 
   const handleSubmit = async (event) => {
@@ -34,7 +36,7 @@ export default function Contact() {
     }
 
     setStatus('sending');
-    setMessage('');
+    setErrorText('');
 
     try {
       const response = await fetch(form.action, {
@@ -45,15 +47,15 @@ export default function Contact() {
       const data = await response.json().catch(() => ({}));
 
       if (!response.ok || data.success === false) {
-        throw new Error(data.message || 'The message could not be sent.');
+        throw new Error(data.message || copy.errorDefault);
       }
 
       setStatus('success');
-      setMessage('Thanks — your message is on its way. I will get back to you soon.');
+      setErrorText('');
       form.reset();
     } catch (error) {
       setStatus('error');
-      setMessage(error.message || 'Something went wrong. Email or message me on WhatsApp instead.');
+      setErrorText(error.message || copy.errorFallback);
     }
   };
 
@@ -67,28 +69,33 @@ export default function Contact() {
     }
   };
 
+  const statusText = status === 'success' ? copy.success : status === 'error' ? errorText : '';
+
   return (
     <section id="contact" className="section overflow-x-clip border-t border-line">
       <div className="shell">
         <SectionHeading
-          index="06"
-          label="Contact"
+          index={copy.index}
+          label={copy.label}
           title={
             <>
-              Let&apos;s build something that <span className="text-accent">ships</span>.
+              {copy.titleBefore}
+              <span className="text-accent">{copy.titleAccent}</span>
+              {copy.titleAfter}
             </>
           }
-          description="A project, a role, or a question — message me on WhatsApp or send the form below."
+          description={copy.description}
           from="left"
         />
 
         <div className="mt-14 grid gap-12 lg:mt-20 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-5">
             <Reveal x={-40}>
-              <p className="eyebrow">Email</p>
+              <p className="eyebrow">{copy.emailLabel}</p>
               <a
                 href={`mailto:${profile.email}`}
-                className="mt-3 block break-words text-[1.35rem] font-semibold leading-tight tracking-tight text-ink transition-colors hover:text-accent link-underline sm:text-3xl"
+                dir="ltr"
+                className="mt-3 block break-words text-[1.35rem] font-semibold leading-tight tracking-tight text-ink transition-colors hover:text-accent link-underline sm:text-3xl rtl:text-right"
               >
                 {profile.email}
               </a>
@@ -103,7 +110,7 @@ export default function Contact() {
                   ) : (
                     <Copy className="h-3.5 w-3.5" aria-hidden="true" />
                   )}
-                  {copied ? 'Copied' : 'Copy email'}
+                  {copied ? copy.copied : copy.copyEmail}
                 </button>
                 <a
                   href={profile.whatsapp}
@@ -112,33 +119,33 @@ export default function Contact() {
                   className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-accent px-5 text-sm font-semibold text-accent-ink transition-colors hover:bg-accent/90"
                 >
                   <MessageCircle className="h-4 w-4" aria-hidden="true" />
-                  Chat on WhatsApp
+                  {copy.chatWhatsapp}
                 </a>
               </div>
             </Reveal>
 
             <Reveal delay={0.08} x={-32} className="mt-10 grid gap-x-8 gap-y-6 sm:grid-cols-2">
               <div className="border-t border-line pt-4">
-                <p className="eyebrow">Phone</p>
+                <p className="eyebrow">{copy.phoneLabel}</p>
                 <a
                   href={profile.phoneHref}
                   className="mt-2 flex items-center gap-2 text-sm transition-colors hover:text-accent"
                 >
-                  <Phone className="h-4 w-4 text-accent" aria-hidden="true" />
-                  {profile.phone}
+                  <Phone className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
+                  <span dir="ltr">{profile.phone}</span>
                 </a>
               </div>
               <div className="border-t border-line pt-4">
-                <p className="eyebrow">Location</p>
+                <p className="eyebrow">{copy.locationLabel}</p>
                 <p className="mt-2 flex items-center gap-2 text-sm">
-                  <MapPin className="h-4 w-4 text-accent" aria-hidden="true" />
+                  <MapPin className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
                   {profile.location}
                 </p>
               </div>
               <div className="border-t border-line pt-4">
-                <p className="eyebrow">Availability</p>
+                <p className="eyebrow">{copy.availabilityLabel}</p>
                 <p className="mt-2 flex items-center gap-2 text-sm">
-                  <span className="relative flex h-1.5 w-1.5">
+                  <span className="relative flex h-1.5 w-1.5 shrink-0">
                     <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-60" />
                     <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-accent" />
                   </span>
@@ -146,13 +153,13 @@ export default function Contact() {
                 </p>
               </div>
               <div className="border-t border-line pt-4">
-                <p className="eyebrow">Reply time</p>
-                <p className="mt-2 text-sm">Usually within a day</p>
+                <p className="eyebrow">{copy.replyTimeLabel}</p>
+                <p className="mt-2 text-sm">{copy.replyTimeValue}</p>
               </div>
             </Reveal>
 
             <Reveal delay={0.14} x={-26} className="mt-10 border-t border-line pt-6">
-              <p className="eyebrow">Elsewhere</p>
+              <p className="eyebrow">{copy.elsewhereLabel}</p>
               <div className="mt-4 flex flex-wrap gap-3">
                 <a
                   href={profile.github}
@@ -162,7 +169,7 @@ export default function Contact() {
                 >
                   <Github className="h-4 w-4" aria-hidden="true" />
                   GitHub
-                  <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+                  <ArrowUpRight className="h-3 w-3 rtl:-scale-x-100" aria-hidden="true" />
                 </a>
                 <a
                   href={profile.instagram}
@@ -172,7 +179,7 @@ export default function Contact() {
                 >
                   <Instagram className="h-4 w-4" aria-hidden="true" />
                   Instagram
-                  <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+                  <ArrowUpRight className="h-3 w-3 rtl:-scale-x-100" aria-hidden="true" />
                 </a>
               </div>
             </Reveal>
@@ -185,8 +192,8 @@ export default function Contact() {
                   <Mail className="h-4 w-4" aria-hidden="true" />
                 </span>
                 <div>
-                  <h3 className="text-xl font-semibold tracking-tight">Send a message</h3>
-                  <p className="mt-1 text-sm text-muted">I usually reply within a day.</p>
+                  <h3 className="text-xl font-semibold tracking-tight">{copy.formTitle}</h3>
+                  <p className="mt-1 text-sm text-muted">{copy.formNote}</p>
                 </div>
               </div>
 
@@ -197,11 +204,7 @@ export default function Contact() {
                 onSubmit={handleSubmit}
               >
                 <input type="hidden" name="access_key" value="bab78dcf-b328-4a7a-b6ef-35ee1cf0f22b" />
-                <input
-                  type="hidden"
-                  name="subject"
-                  value="New message from your portfolio"
-                />
+                <input type="hidden" name="subject" value={copy.subject} />
                 <input
                   type="checkbox"
                   name="botcheck"
@@ -214,13 +217,13 @@ export default function Contact() {
                 <div className="grid gap-5 sm:grid-cols-2">
                   <div>
                     <label htmlFor="contact-name" className="field-label">
-                      Your name
+                      {copy.nameLabel}
                     </label>
                     <input
                       id="contact-name"
                       type="text"
                       name="Name"
-                      placeholder="Youssef's next client"
+                      placeholder={copy.namePlaceholder}
                       autoComplete="name"
                       className={inputClass}
                       required
@@ -228,13 +231,14 @@ export default function Contact() {
                   </div>
                   <div>
                     <label htmlFor="contact-email" className="field-label">
-                      Email address
+                      {copy.emailLabelField}
                     </label>
                     <input
                       id="contact-email"
                       type="email"
                       name="Email"
-                      placeholder="you@example.com"
+                      dir="ltr"
+                      placeholder={copy.emailPlaceholder}
                       autoComplete="email"
                       inputMode="email"
                       className={inputClass}
@@ -245,13 +249,13 @@ export default function Contact() {
 
                 <div>
                   <label htmlFor="contact-message" className="field-label">
-                    Message
+                    {copy.messageLabel}
                   </label>
                   <textarea
                     id="contact-message"
                     name="Message"
                     rows="5"
-                    placeholder="Tell me about the project, the role or the problem..."
+                    placeholder={copy.messagePlaceholder}
                     className={`${inputClass} resize-none`}
                     required
                   />
@@ -262,8 +266,8 @@ export default function Contact() {
                   disabled={status === 'sending'}
                   className="inline-flex min-h-[50px] w-full items-center justify-center gap-2 rounded-full bg-accent px-6 text-sm font-semibold text-accent-ink transition-colors hover:bg-accent/90 disabled:cursor-not-allowed disabled:opacity-60"
                 >
-                  <Send className="h-4 w-4" aria-hidden="true" />
-                  {status === 'sending' ? 'Sending…' : 'Send message'}
+                  <Send className="h-4 w-4 rtl:-scale-x-100" aria-hidden="true" />
+                  {status === 'sending' ? copy.sending : copy.send}
                 </button>
 
                 <p
@@ -283,7 +287,7 @@ export default function Contact() {
                   {status === 'error' ? (
                     <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
                   ) : null}
-                  {message}
+                  {statusText}
                 </p>
               </form>
             </div>

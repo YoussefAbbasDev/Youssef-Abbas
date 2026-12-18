@@ -10,7 +10,7 @@ import {
   MessageCircle,
   Trophy,
 } from 'lucide-react';
-import { profile } from '../../data/profile';
+import { useLanguage } from '../../contexts/LanguageContext';
 import { gsap, prefersReducedMotion } from '../../lib/gsap';
 import Magnetic from '../ui/Magnetic';
 
@@ -25,6 +25,8 @@ const LanyardSkeleton = () => (
 );
 
 export default function Hero() {
+  const { t, isRtl } = useLanguage();
+  const { profile, hero } = t;
   const [enable3D, setEnable3D] = useState(false);
   const [showBadge, setShowBadge] = useState(false);
   const heroRef = useRef(null);
@@ -70,9 +72,10 @@ export default function Hero() {
     const copy = scope?.querySelector('[data-hero-copy]');
     if (!scope || !copy) return undefined;
 
+    const drift = isRtl ? 1 : -1;
     const ctx = gsap.context(() => {
       gsap.to(copy, {
-        x: -34,
+        x: drift * 34,
         y: -44,
         opacity: 0.3,
         ease: 'none',
@@ -86,7 +89,7 @@ export default function Hero() {
     }, scope);
 
     return () => ctx.revert();
-  }, []);
+  }, [isRtl]);
 
   const activate3D = () => {
     if (prefersReducedMotion()) return;
@@ -97,7 +100,7 @@ export default function Hero() {
     <section
       id="home"
       ref={heroRef}
-      aria-label="Introduction"
+      aria-label={hero.aria}
       className="relative flex min-h-[100svh] items-center overflow-x-clip pb-14 pt-32 sm:pt-36 lg:pb-20 lg:pt-32"
     >
       {showBadge ? (
@@ -130,7 +133,7 @@ export default function Hero() {
                   onClick={activate3D}
                   onPointerEnter={activate3D}
                   onFocus={activate3D}
-                  aria-label="Load the interactive 3D badge"
+                  aria-label={hero.interactiveAria}
                   className="group pointer-events-auto relative flex h-full w-full cursor-pointer flex-col items-center outline-none"
                 >
                   <img
@@ -144,7 +147,7 @@ export default function Hero() {
                     className="h-[80vh] w-auto max-w-full object-contain object-top drop-shadow-[0_28px_60px_rgba(0,0,0,0.35)] transition-transform duration-700 ease-out-expo group-hover:scale-[1.02]"
                   />
                   <span className="pointer-events-none absolute bottom-[10vh] left-1/2 flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full border border-accent/30 bg-paper/80 px-4 py-2 text-[11px] font-semibold text-accent opacity-0 backdrop-blur transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
-                    Hover or tap to interact
+                    {hero.interactiveHint}
                   </span>
                 </button>
               )}
@@ -165,14 +168,12 @@ export default function Hero() {
             </span>
             <span className="inline-flex items-center gap-1.5 rounded-full border border-accent/30 bg-accent/10 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-accent">
               <Trophy className="h-3 w-3" aria-hidden="true" />
-              SCTE 2025 National Winner
+              {hero.badge}
             </span>
           </div>
 
           <h1 className="mt-7 text-[clamp(3.6rem,11.5vw,8.5rem)] font-extrabold uppercase leading-[0.82] tracking-tightest">
-            <span className="sr-only">
-              {profile.name} — {profile.role}
-            </span>
+            <span className="sr-only">{hero.nameSr(profile.name, profile.role)}</span>
             <span className="block overflow-hidden pb-[0.06em]" aria-hidden="true">
               <span data-hero-line className="hero-line">
                 {profile.firstName}
@@ -187,11 +188,11 @@ export default function Hero() {
 
           <div data-hero-fade className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-2">
             <p className="font-mono text-[11px] uppercase tracking-[0.24em] text-accent sm:text-xs">
-              Full-Stack Developer
+              {profile.role}
             </p>
             <span className="h-px w-8 bg-line" aria-hidden="true" />
             <p className="font-mono text-[11px] uppercase tracking-[0.24em] text-muted sm:text-xs">
-              React / Node / MySQL
+              {hero.stackLine}
             </p>
           </div>
 
@@ -208,9 +209,9 @@ export default function Hero() {
                 href="#work"
                 className="group inline-flex min-h-[48px] items-center gap-2 rounded-full bg-accent px-6 text-sm font-semibold text-accent-ink shadow-[0_14px_40px_-16px_rgb(var(--accent)/0.8)] transition-colors hover:bg-accent/90"
               >
-                View selected work
+                {hero.viewWork}
                 <ArrowUpRight
-                  className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                  className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 rtl:-scale-x-100"
                   aria-hidden="true"
                 />
               </a>
@@ -222,7 +223,7 @@ export default function Hero() {
               className="group inline-flex min-h-[48px] items-center gap-2 rounded-full border border-line px-6 text-sm font-semibold text-ink transition-colors hover:border-accent hover:text-accent"
             >
               <Download className="h-4 w-4" aria-hidden="true" />
-              Download CV
+              {hero.downloadCv}
             </a>
           </div>
 
@@ -235,7 +236,7 @@ export default function Hero() {
               className="inline-flex items-center gap-2 transition-colors hover:text-accent"
             >
               <Mail className="h-4 w-4" aria-hidden="true" />
-              {profile.email}
+              <span dir="ltr">{profile.email}</span>
             </a>
             <a
               href={profile.github}
@@ -266,9 +267,9 @@ export default function Hero() {
       <a
         href="#about"
         className="absolute bottom-6 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 text-muted transition-colors hover:text-accent sm:flex"
-        aria-label="Scroll to about section"
+        aria-label={hero.scrollAria}
       >
-        <span className="font-mono text-[9px] uppercase tracking-[0.3em]">Scroll</span>
+        <span className="font-mono text-[9px] uppercase tracking-[0.3em]">{hero.scroll}</span>
         <ArrowDown className="h-4 w-4 animate-bounce" aria-hidden="true" />
       </a>
     </section>

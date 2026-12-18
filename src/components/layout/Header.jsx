@@ -2,20 +2,23 @@ import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUpRight, Menu, Moon, Sun, X } from 'lucide-react';
 import { useLocation } from 'react-router-dom';
-import { navItems, profile } from '../../data/profile';
 import { useTheme } from '../../contexts/ThemeContext';
+import { useLanguage } from '../../contexts/LanguageContext';
 
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState('');
   const { theme, toggleTheme } = useTheme();
+  const { lang, t, toggleLang } = useLanguage();
   const { pathname } = useLocation();
   const onHome = pathname === '/';
   const resolveHref = (href) => (onHome ? href : `/${href}`);
   const closeRef = useRef(null);
   const menuButtonRef = useRef(null);
   const dialogRef = useRef(null);
+  const navItems = t.nav;
+  const profile = t.profile;
 
   useEffect(() => {
     let frame = 0;
@@ -55,7 +58,7 @@ export default function Header() {
       window.removeEventListener('resize', requestMeasure);
       cancelAnimationFrame(frame);
     };
-  }, []);
+  }, [navItems]);
 
   useEffect(() => {
     if (!open) return undefined;
@@ -120,7 +123,7 @@ export default function Header() {
           <a
             href={resolveHref('#home')}
             className="group flex items-center gap-2.5 rounded-lg"
-            aria-label={`${profile.name} — home`}
+            aria-label={t.ui.homeAria(profile.name)}
           >
             <img
               src="/logo-64.png"
@@ -134,7 +137,10 @@ export default function Header() {
             </span>
           </a>
 
-          <nav aria-label="Primary navigation" className="hidden items-center gap-1 lg:flex">
+          <nav
+            aria-label={t.ui.primaryNav}
+            className="hidden items-center gap-1 lg:flex"
+          >
             {navItems.map((item) => (
               <a
                 key={item.href}
@@ -155,10 +161,21 @@ export default function Header() {
           <div className="flex items-center gap-2">
             <button
               type="button"
+              onClick={toggleLang}
+              lang={lang === 'en' ? 'ar' : 'en'}
+              className="flex h-10 items-center justify-center rounded-full border border-line px-3.5 font-mono text-[11px] font-semibold text-muted transition-colors duration-300 hover:border-accent hover:text-accent"
+              aria-label={t.ui.switchLangAria}
+              title={t.ui.switchLangAria}
+            >
+              {t.ui.langSwitch}
+            </button>
+
+            <button
+              type="button"
               onClick={toggleTheme}
               className="flex h-10 w-10 items-center justify-center rounded-full border border-line text-muted transition-colors duration-300 hover:border-accent hover:text-accent"
-              aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
-              title={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+              aria-label={theme === 'dark' ? t.ui.switchToLight : t.ui.switchToDark}
+              title={theme === 'dark' ? t.ui.switchToLight : t.ui.switchToDark}
             >
               {theme === 'dark' ? (
                 <Sun className="h-[18px] w-[18px]" aria-hidden="true" />
@@ -171,8 +188,8 @@ export default function Header() {
               href={resolveHref('#contact')}
               className="hidden min-h-[40px] items-center gap-1.5 rounded-full bg-ink px-5 text-sm font-semibold text-paper transition-colors duration-300 hover:bg-accent hover:text-accent-ink sm:inline-flex"
             >
-              Let&apos;s talk
-              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              {t.ui.letsTalk}
+              <ArrowUpRight className="h-4 w-4 rtl:-scale-x-100" aria-hidden="true" />
             </a>
 
             <button
@@ -180,7 +197,7 @@ export default function Header() {
               type="button"
               onClick={() => setOpen(true)}
               className="flex h-10 w-10 items-center justify-center rounded-full border border-line text-ink transition-colors duration-300 hover:border-accent hover:text-accent lg:hidden"
-              aria-label="Open menu"
+              aria-label={t.ui.openMenu}
               aria-expanded={open}
               aria-controls="mobile-menu"
             >
@@ -197,7 +214,7 @@ export default function Header() {
             id="mobile-menu"
             role="dialog"
             aria-modal="true"
-            aria-label="Mobile navigation"
+            aria-label={t.ui.mobileNav}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -211,13 +228,13 @@ export default function Header() {
                 type="button"
                 onClick={closeMenu}
                 className="flex h-10 w-10 items-center justify-center rounded-full border border-line text-ink transition-colors hover:border-accent hover:text-accent"
-                aria-label="Close menu"
+                aria-label={t.ui.closeMenu}
               >
                 <X className="h-5 w-5" aria-hidden="true" />
               </button>
             </div>
 
-            <nav aria-label="Mobile navigation" className="shell flex flex-1 flex-col justify-center">
+            <nav aria-label={t.ui.mobileNav} className="shell flex flex-1 flex-col justify-center">
               <ul className="flex flex-col">
                 {navItems.map((item, index) => (
                   <li key={item.href} className="border-b border-line last:border-0">
@@ -236,6 +253,14 @@ export default function Header() {
               </ul>
 
               <div className="mt-10 flex flex-wrap items-center gap-4 border-t border-line pt-6 text-sm">
+                <button
+                  type="button"
+                  onClick={toggleLang}
+                  lang={lang === 'en' ? 'ar' : 'en'}
+                  className="inline-flex min-h-[40px] items-center rounded-full border border-line px-4 font-mono text-[11px] font-semibold text-accent transition-colors hover:border-accent"
+                >
+                  {t.ui.langSwitch}
+                </button>
                 <a href={`mailto:${profile.email}`} className="text-muted hover:text-accent">
                   {profile.email}
                 </a>

@@ -1,11 +1,13 @@
 import { useEffect, useRef } from 'react';
 import { ArrowUpRight, Download } from 'lucide-react';
-import { education, experience } from '../../data/experience';
+import { useLanguage } from '../../contexts/LanguageContext';
 import { gsap, prefersReducedMotion } from '../../lib/gsap';
 import SectionHeading from '../ui/SectionHeading';
 import Reveal from '../ui/Reveal';
 
 export default function Experience() {
+  const { t } = useLanguage();
+  const { experience: copy } = t;
   const sectionRef = useRef(null);
 
   useEffect(() => {
@@ -43,32 +45,32 @@ export default function Experience() {
     >
       <div className="shell">
         <SectionHeading
-          index="02"
-          label="Experience & Education"
-          title="The short version."
-          description="Client work since 2025, an internship before that, and a degree in progress."
+          index={copy.index}
+          label={copy.label}
+          title={copy.title}
+          description={copy.description}
           from="left"
         />
 
         <div className="mt-14 grid gap-14 lg:mt-20 lg:grid-cols-2 lg:gap-16">
           <div>
             <Reveal x={-40}>
-              <h3 className="eyebrow">Experience</h3>
+              <h3 className="eyebrow">{copy.experienceLabel}</h3>
             </Reveal>
 
-            <div className="relative mt-7 pl-6">
+            <div className="relative mt-7 ps-6">
               <span
-                className="absolute left-0 top-0 h-full w-px bg-line"
+                className="absolute start-0 top-0 h-full w-px bg-line"
                 aria-hidden="true"
               />
               <span
                 data-timeline-line
-                className="absolute left-0 top-0 h-full w-px origin-top bg-accent"
+                className="absolute start-0 top-0 h-full w-px origin-top bg-accent"
                 aria-hidden="true"
               />
 
               <ol className="space-y-10">
-                {experience.map((item, index) => (
+                {copy.items.map((item, index) => (
                   <Reveal
                     as="li"
                     key={item.role}
@@ -78,7 +80,7 @@ export default function Experience() {
                     className="relative"
                   >
                     <span
-                      className="absolute -left-[27px] top-1.5 h-2 w-2 rounded-full bg-accent ring-4 ring-paper"
+                      className="absolute -start-[27px] top-1.5 h-2 w-2 rounded-full bg-accent ring-4 ring-paper"
                       aria-hidden="true"
                     />
                     <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-accent">
@@ -107,22 +109,22 @@ export default function Experience() {
 
           <div>
             <Reveal x={40}>
-              <h3 className="eyebrow">Education</h3>
+              <h3 className="eyebrow">{copy.educationLabel}</h3>
             </Reveal>
 
-            <div className="relative mt-7 pl-6">
+            <div className="relative mt-7 ps-6">
               <span
-                className="absolute left-0 top-0 h-full w-px bg-line"
+                className="absolute start-0 top-0 h-full w-px bg-line"
                 aria-hidden="true"
               />
               <span
                 data-timeline-line
-                className="absolute left-0 top-0 h-full w-px origin-top bg-accent"
+                className="absolute start-0 top-0 h-full w-px origin-top bg-accent"
                 aria-hidden="true"
               />
 
               <ol className="space-y-10">
-                {education.map((item, index) => (
+                {copy.education.map((item, index) => (
                   <Reveal
                     as="li"
                     key={item.school}
@@ -132,7 +134,7 @@ export default function Experience() {
                     className="relative"
                   >
                     <span
-                      className="absolute -left-[27px] top-1.5 h-2 w-2 rounded-full bg-line ring-4 ring-paper"
+                      className="absolute -start-[27px] top-1.5 h-2 w-2 rounded-full bg-line ring-4 ring-paper"
                       aria-hidden="true"
                     />
                     <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted">
@@ -150,7 +152,7 @@ export default function Experience() {
                         className="mt-3 inline-flex items-start gap-1.5 text-xs font-medium text-accent transition-colors hover:text-ink"
                       >
                         <span>{item.credential.label}</span>
-                        <ArrowUpRight className="mt-0.5 h-3 w-3 shrink-0" aria-hidden="true" />
+                        <ArrowUpRight className="mt-0.5 h-3 w-3 shrink-0 rtl:-scale-x-100" aria-hidden="true" />
                       </a>
                     ) : null}
                   </Reveal>
@@ -165,7 +167,7 @@ export default function Experience() {
                 className="inline-flex items-center gap-2 rounded-full border border-line px-5 py-2.5 text-sm font-semibold transition-colors hover:border-accent hover:text-accent"
               >
                 <Download className="h-4 w-4" aria-hidden="true" />
-                Download full CV
+                {copy.downloadCv}
               </a>
             </Reveal>
           </div>

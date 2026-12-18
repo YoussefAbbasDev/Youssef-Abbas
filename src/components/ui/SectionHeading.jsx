@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { useLanguage } from '../../contexts/LanguageContext';
 import { gsap, prefersReducedMotion } from '../../lib/gsap';
 
 export default function SectionHeading({
@@ -10,13 +11,15 @@ export default function SectionHeading({
   from = 'left',
 }) {
   const ref = useRef(null);
+  const { isRtl } = useLanguage();
 
   useEffect(() => {
     if (prefersReducedMotion()) return undefined;
     const el = ref.current;
     if (!el) return undefined;
 
-    const dir = from === 'right' ? 1 : -1;
+    const flip = isRtl ? -1 : 1;
+    const dir = (from === 'right' ? 1 : -1) * flip;
     const ctx = gsap.context(() => {
       const trigger = { trigger: el, start: 'top 88%', once: true };
 
@@ -53,7 +56,7 @@ export default function SectionHeading({
     }, el);
 
     return () => ctx.revert();
-  }, [from]);
+  }, [from, isRtl]);
 
   return (
     <div ref={ref} className={className}>

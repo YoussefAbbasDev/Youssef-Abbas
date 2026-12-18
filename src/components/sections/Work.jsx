@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { ArrowUpRight, Lock, Trophy } from 'lucide-react';
-import { featuredProjects } from '../../data/projects';
+import { useLanguage } from '../../contexts/LanguageContext';
 import { gsap, prefersReducedMotion } from '../../lib/gsap';
 import SectionHeading from '../ui/SectionHeading';
 import SmartImage from '../ui/SmartImage';
@@ -15,6 +15,8 @@ const host = (url) => {
 };
 
 function FeaturedProject({ project, index }) {
+  const { t } = useLanguage();
+  const copy = t.work;
   const reverse = index % 2 === 1;
 
   return (
@@ -30,18 +32,21 @@ function FeaturedProject({ project, index }) {
           href={project.demoUrl}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label={`Open ${project.title} live site`}
+          aria-label={copy.openLiveAria(project.title)}
           className="block overflow-hidden rounded-xl border border-line bg-surface shadow-[0_30px_80px_-40px_rgba(0,0,0,0.5)] transition-colors duration-500 hover:border-accent/60"
         >
           <div className="flex items-center gap-2 border-b border-line bg-paper/80 px-4 py-2.5">
             <span className="h-2 w-2 rounded-full bg-line" aria-hidden="true" />
             <span className="h-2 w-2 rounded-full bg-line" aria-hidden="true" />
             <span className="h-2 w-2 rounded-full bg-accent/60" aria-hidden="true" />
-            <span className="ml-3 truncate font-mono text-[10px] tracking-wide text-muted">
+            <span
+              dir="ltr"
+              className="ms-3 truncate font-mono text-[10px] tracking-wide text-muted"
+            >
               {host(project.demoUrl)}
             </span>
             <ArrowUpRight
-              className="ml-auto h-3.5 w-3.5 text-muted transition-colors group-hover:text-accent"
+              className="ms-auto h-3.5 w-3.5 text-muted transition-colors group-hover:text-accent rtl:-scale-x-100"
               aria-hidden="true"
             />
           </div>
@@ -74,7 +79,7 @@ function FeaturedProject({ project, index }) {
           {project.client ? (
             <span className="inline-flex items-center gap-1.5 rounded-full border border-line px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.14em] text-muted">
               <Lock className="h-3 w-3" aria-hidden="true" />
-              Client project
+              {copy.clientProject}
             </span>
           ) : null}
         </div>
@@ -109,7 +114,7 @@ function FeaturedProject({ project, index }) {
 
         <div className="mt-5 flex flex-wrap gap-1.5">
           {project.stack.map((item) => (
-            <span key={item} className="tag">
+            <span key={item} className="tag" dir="ltr">
               {item}
             </span>
           ))}
@@ -122,8 +127,8 @@ function FeaturedProject({ project, index }) {
             rel="noopener noreferrer"
             className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-ink px-5 text-sm font-semibold text-paper transition-colors hover:bg-accent hover:text-accent-ink"
           >
-            Visit live site
-            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            {copy.visitLive}
+            <ArrowUpRight className="h-4 w-4 rtl:-scale-x-100" aria-hidden="true" />
           </a>
           {project.codeUrl ? (
             <a
@@ -132,7 +137,7 @@ function FeaturedProject({ project, index }) {
               rel="noopener noreferrer"
               className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-line px-5 text-sm font-semibold transition-colors hover:border-accent hover:text-accent"
             >
-              View code
+              {copy.viewCode}
             </a>
           ) : null}
         </div>
@@ -142,6 +147,9 @@ function FeaturedProject({ project, index }) {
 }
 
 export default function Work() {
+  const { t, isRtl } = useLanguage();
+  const copy = t.work;
+  const projects = t.projects.filter((project) => project.featured);
   const sectionRef = useRef(null);
 
   useEffect(() => {
@@ -149,11 +157,12 @@ export default function Work() {
     const section = sectionRef.current;
     if (!section) return undefined;
 
+    const sign = isRtl ? -1 : 1;
     const ctx = gsap.context(() => {
       gsap.utils.toArray('[data-work-frame]').forEach((frame) => {
         const row = frame.closest('article');
         const image = frame.querySelector('[data-work-image]');
-        const copy = row?.querySelector('[data-work-copy]');
+        const copyEl = row?.querySelector('[data-work-copy]');
         if (!row) return;
 
         const scrollTrigger = {
@@ -163,38 +172,52 @@ export default function Work() {
           scrub: true,
         };
 
-        gsap.fromTo(frame, { x: -22 }, { x: 22, ease: 'none', scrollTrigger });
+        gsap.fromTo(
+          frame,
+          { x: -22 * sign },
+          { x: 22 * sign, ease: 'none', scrollTrigger },
+        );
 
         if (image) {
-          gsap.fromTo(image, { xPercent: 3 }, { xPercent: -3, ease: 'none', scrollTrigger });
+          gsap.fromTo(
+            image,
+            { xPercent: 3 * sign },
+            { xPercent: -3 * sign, ease: 'none', scrollTrigger },
+          );
         }
 
-        if (copy) {
-          gsap.fromTo(copy, { x: 20 }, { x: -20, ease: 'none', scrollTrigger });
+        if (copyEl) {
+          gsap.fromTo(
+            copyEl,
+            { x: 20 * sign },
+            { x: -20 * sign, ease: 'none', scrollTrigger },
+          );
         }
       });
     }, section);
 
     return () => ctx.revert();
-  }, []);
+  }, [isRtl]);
 
   return (
     <section id="work" ref={sectionRef} className="section overflow-x-clip border-t border-line">
       <div className="shell">
         <SectionHeading
-          index="03"
-          label="Selected Work"
+          index={copy.index}
+          label={copy.label}
           title={
             <>
-              Four projects, <span className="text-accent">live</span> in production.
+              {copy.titleBefore}
+              <span className="text-accent">{copy.titleAccent}</span>
+              {copy.titleAfter}
             </>
           }
-          description="Client backends, a learning platform, an award-winning translator and an AI assistant."
+          description={copy.description}
           from="right"
         />
 
         <div className="mt-14 space-y-16 lg:mt-20 lg:space-y-24">
-          {featuredProjects.map((project, index) => (
+          {projects.map((project, index) => (
             <FeaturedProject key={project.slug} project={project} index={index} />
           ))}
         </div>

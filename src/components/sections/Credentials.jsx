@@ -1,23 +1,26 @@
 import { ArrowUpRight, Trophy } from 'lucide-react';
-import { awards, certificates, languages } from '../../data/credentials';
+import { useLanguage } from '../../contexts/LanguageContext';
 import SectionHeading from '../ui/SectionHeading';
 import SmartImage from '../ui/SmartImage';
 import Reveal from '../ui/Reveal';
 
 export default function Credentials() {
+  const { t } = useLanguage();
+  const copy = t.credentials;
+
   return (
     <section id="credentials" className="section overflow-x-clip border-t border-line">
       <div className="shell">
         <SectionHeading
-          index="04"
-          label="Credentials"
-          title="Certificates, awards & languages."
-          description="The paperwork behind the projects — competitions, courses and an English diploma."
+          index={copy.index}
+          label={copy.label}
+          title={copy.title}
+          description={copy.description}
           from="left"
         />
 
         <div className="mt-14 grid gap-5 md:grid-cols-2 lg:mt-20">
-          {awards.map((award, index) => (
+          {copy.awards.map((award, index) => (
             <Reveal
               as="article"
               key={award.id}
@@ -30,21 +33,21 @@ export default function Credentials() {
                   href={award.link}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={`View ${award.title} credential`}
+                  aria-label={copy.viewAwardAria(award.title)}
                   className="relative block aspect-[16/8] overflow-hidden bg-line/20"
                 >
                   <SmartImage
                     src={award.image}
-                    alt={`${award.title} certificate`}
+                    alt={copy.awardAlt(award.title)}
                     className="h-full w-full object-cover transition-transform duration-700 ease-out-expo group-hover:scale-[1.04]"
                   />
                   <div
                     className="absolute inset-0 bg-gradient-to-t from-black/50 via-black/5 to-transparent"
                     aria-hidden="true"
                   />
-                  <span className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-black/40 px-3 py-1 font-mono text-[9px] uppercase tracking-[0.16em] text-white backdrop-blur">
+                  <span className="absolute start-4 top-4 inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-black/40 px-3 py-1 font-mono text-[9px] uppercase tracking-[0.16em] text-white backdrop-blur">
                     <Trophy className="h-3 w-3 text-accent" aria-hidden="true" />
-                    Award
+                    {copy.awardBadge}
                   </span>
                 </a>
 
@@ -61,8 +64,8 @@ export default function Credentials() {
                     rel="noopener noreferrer"
                     className="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-accent transition-colors hover:text-ink"
                   >
-                    View certificate
-                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    {copy.viewCertificate}
+                    <ArrowUpRight className="h-3.5 w-3.5 rtl:-scale-x-100" aria-hidden="true" />
                   </a>
                 </div>
               </div>
@@ -72,15 +75,15 @@ export default function Credentials() {
 
         <Reveal x={-36} className="mt-14 flex items-end justify-between gap-4">
           <div>
-            <p className="eyebrow">Certificates</p>
+            <p className="eyebrow">{copy.certificatesLabel}</p>
             <h3 className="mt-3 text-2xl font-semibold tracking-tight sm:text-3xl">
-              Courses & diplomas
+              {copy.certificatesTitle}
             </h3>
           </div>
         </Reveal>
 
         <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {certificates.map((certificate, index) => (
+          {copy.certificates.map((certificate, index) => (
             <Reveal
               as="article"
               key={certificate.id}
@@ -93,12 +96,12 @@ export default function Credentials() {
                   href={certificate.links[0].url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={`View ${certificate.title} certificate from ${certificate.issuer}`}
+                  aria-label={copy.viewCertAria(certificate.title, certificate.issuer)}
                   className="relative block aspect-[16/11] overflow-hidden bg-line/20"
                 >
                   <SmartImage
                     src={certificate.image}
-                    alt={`${certificate.title} certificate from ${certificate.issuer}`}
+                    alt={copy.certAlt(certificate.title, certificate.issuer)}
                     className="h-full w-full object-cover transition-transform duration-700 ease-out-expo group-hover:scale-[1.04]"
                   />
                 </a>
@@ -122,7 +125,7 @@ export default function Credentials() {
                         className="inline-flex items-center gap-1 text-muted transition-colors hover:text-accent"
                       >
                         {link.label}
-                        <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+                        <ArrowUpRight className="h-3 w-3 rtl:-scale-x-100" aria-hidden="true" />
                       </a>
                     ))}
                   </div>
@@ -136,8 +139,8 @@ export default function Credentials() {
           x={36}
           className="mt-12 flex flex-wrap items-center gap-x-8 gap-y-3 border-t border-line pt-6 text-sm"
         >
-          <span className="eyebrow">Languages</span>
-          {languages.map((language) => (
+          <span className="eyebrow">{copy.languagesLabel}</span>
+          {copy.languages.map((language) => (
             <span key={language.name}>
               <strong className="font-semibold">{language.name}</strong>{' '}
               <span className="text-muted">— {language.level}</span>

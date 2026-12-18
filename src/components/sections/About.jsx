@@ -1,13 +1,14 @@
 import { useEffect, useRef } from 'react';
 import { ArrowUpRight, GraduationCap, MapPin, Sparkles } from 'lucide-react';
-import { profile } from '../../data/profile';
-import { education } from '../../data/experience';
+import { useLanguage } from '../../contexts/LanguageContext';
 import { gsap, prefersReducedMotion } from '../../lib/gsap';
 import SectionHeading from '../ui/SectionHeading';
 import SmartImage from '../ui/SmartImage';
 import Reveal from '../ui/Reveal';
 
 export default function About() {
+  const { t, isRtl } = useLanguage();
+  const { profile, about } = t;
   const sectionRef = useRef(null);
   const imageRef = useRef(null);
   const frameRef = useRef(null);
@@ -18,6 +19,7 @@ export default function About() {
     const image = imageRef.current;
     if (!section || !image) return undefined;
 
+    const sign = isRtl ? -1 : 1;
     const ctx = gsap.context(() => {
       gsap.fromTo(
         image,
@@ -38,9 +40,9 @@ export default function About() {
       if (frameRef.current) {
         gsap.fromTo(
           frameRef.current,
-          { x: -16 },
+          { x: -16 * sign },
           {
-            x: 16,
+            x: 16 * sign,
             ease: 'none',
             scrollTrigger: {
               trigger: image,
@@ -54,16 +56,16 @@ export default function About() {
     }, section);
 
     return () => ctx.revert();
-  }, []);
+  }, [isRtl]);
 
   return (
     <section id="about" ref={sectionRef} className="section relative overflow-x-clip">
       <div className="shell">
         <SectionHeading
-          index="01"
-          label="About"
-          title="Full-stack, from the interface down to the schema."
-          description="I like the whole path: the interface people touch, the API behind it, and the database that has to stay honest."
+          index={about.index}
+          label={about.label}
+          title={about.title}
+          description={about.description}
           from="right"
         />
 
@@ -72,14 +74,14 @@ export default function About() {
             <div className="relative">
               <div
                 ref={frameRef}
-                className="absolute -left-3 -top-3 hidden h-full w-full border border-accent/40 sm:block"
+                className="absolute -start-3 -top-3 hidden h-full w-full border border-accent/40 sm:block"
                 aria-hidden="true"
               />
               <div className="relative aspect-[4/5] overflow-hidden border border-line bg-surface">
                 <SmartImage
                   ref={imageRef}
                   src="/MyPhoto.webp"
-                  alt={`${profile.name}, ${profile.role}`}
+                  alt={about.photoAlt(profile.name, profile.role)}
                   width="600"
                   height="600"
                   className="h-full w-full scale-[1.14] object-cover object-center"
@@ -91,15 +93,15 @@ export default function About() {
                 <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5 text-white">
                   <div>
                     <p className="font-mono text-[9px] uppercase tracking-[0.22em] text-white/70">
-                      Based in
+                      {about.basedIn}
                     </p>
                     <p className="mt-1 flex items-center gap-1.5 text-sm font-semibold">
-                      <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
+                      <MapPin className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                       {profile.location}
                     </p>
                   </div>
-                  <span className="rounded-full border border-white/25 bg-white/10 px-3 py-1 font-mono text-[9px] uppercase tracking-[0.16em] backdrop-blur">
-                    Open to work
+                  <span className="shrink-0 rounded-full border border-white/25 bg-white/10 px-3 py-1 font-mono text-[9px] uppercase tracking-[0.16em] backdrop-blur">
+                    {about.openToWork}
                   </span>
                 </div>
               </div>
@@ -116,22 +118,22 @@ export default function About() {
 
             <Reveal delay={0.08} x={34} className="mt-8 grid gap-x-8 gap-y-5 sm:grid-cols-2">
               <div className="border-t border-line pt-4">
-                <p className="eyebrow">Focus</p>
-                <p className="mt-1.5 text-sm">Full-stack web applications</p>
+                <p className="eyebrow">{about.focusLabel}</p>
+                <p className="mt-1.5 text-sm">{about.focusValue}</p>
               </div>
               <div className="border-t border-line pt-4">
-                <p className="eyebrow">Stack</p>
-                <p className="mt-1.5 text-sm">React · Node.js · Express · MySQL</p>
+                <p className="eyebrow">{about.stackLabel}</p>
+                <p className="mt-1.5 text-sm">{about.stackValue}</p>
               </div>
               <div className="border-t border-line pt-4">
-                <p className="eyebrow">Availability</p>
+                <p className="eyebrow">{about.availabilityLabel}</p>
                 <p className="mt-1.5 text-sm">{profile.availability}</p>
               </div>
               <div className="border-t border-line pt-4">
-                <p className="eyebrow">Currently</p>
+                <p className="eyebrow">{about.currentlyLabel}</p>
                 <p className="mt-1.5 flex items-start gap-1.5 text-sm">
                   <GraduationCap className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
-                  {education[0].school}
+                  {about.currentlyValue}
                 </p>
               </div>
             </Reveal>
@@ -142,8 +144,8 @@ export default function About() {
                 className="inline-flex items-center gap-2 text-sm font-semibold text-accent link-underline"
               >
                 <Sparkles className="h-4 w-4" aria-hidden="true" />
-                See the full timeline
-                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                {about.timelineCta}
+                <ArrowUpRight className="h-3.5 w-3.5 rtl:-scale-x-100" aria-hidden="true" />
               </a>
             </Reveal>
           </div>
