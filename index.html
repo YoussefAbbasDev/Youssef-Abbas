@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" dir="ltr" class="dark" style="background-color:#08090b">
+<html lang="en" dir="ltr" class="light" style="background-color:#f4f2ec">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -11,8 +11,7 @@
       (function () {
         try {
           var stored = localStorage.getItem('color-theme');
-          var prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
-          var theme = stored === 'light' || stored === 'dark' ? stored : prefersLight ? 'light' : 'dark';
+          var theme = stored === 'dark' ? 'dark' : 'light';
           var root = document.documentElement;
           root.classList.remove('light', 'dark');
           root.classList.add(theme);
@@ -22,7 +21,10 @@
           root.lang = lang;
           root.dir = lang === 'ar' ? 'rtl' : 'ltr';
         } catch (e) {
-          document.documentElement.classList.add('dark');
+          var fallback = document.documentElement;
+          fallback.classList.remove('dark');
+          fallback.classList.add('light');
+          fallback.style.backgroundColor = '#f4f2ec';
         }
       })();
     </script>
