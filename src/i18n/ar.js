@@ -261,7 +261,6 @@ export const ar = {
     aria: 'مقدمة',
     interactiveAria: 'حمّل الشارة ثلاثية الأبعاد التفاعلية',
     interactiveHint: 'مرّر المؤشر أو اضغط للتفاعل',
-    badge: 'الفائز الوطني في SCTE 2025',
     nameSr: (name, role) => `${name} — ${role}`,
     stackLine: 'React / Node / MySQL',
     viewWork: 'شاهد الأعمال المختارة',

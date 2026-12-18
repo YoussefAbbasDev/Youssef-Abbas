@@ -166,10 +166,6 @@ export default function Hero() {
               </span>
               {profile.availability}
             </span>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-accent/30 bg-accent/10 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-accent">
-              <Trophy className="h-3 w-3" aria-hidden="true" />
-              {hero.badge}
-            </span>
           </div>
 
           <h1 className="mt-7 text-[clamp(3.6rem,11.5vw,8.5rem)] font-extrabold uppercase leading-[0.82] tracking-tightest">

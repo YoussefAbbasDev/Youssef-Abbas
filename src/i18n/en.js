@@ -261,7 +261,6 @@ export const en = {
     aria: 'Introduction',
     interactiveAria: 'Load the interactive 3D badge',
     interactiveHint: 'Hover or tap to interact',
-    badge: 'SCTE 2025 National Winner',
     nameSr: (name, role) => `${name} — ${role}`,
     stackLine: 'React / Node / MySQL',
     viewWork: 'View selected work',
