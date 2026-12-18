@@ -7,9 +7,12 @@
 - Role: Full-Stack Developer
 - Location: Shebin El-Kum, Menofia, Egypt
 - Availability: Open to freelance and full-time roles
+- Languages: Arabic (native), English (professional — UNIX Academy Diploma, 2025)
 - Email: youssefabbas722@gmail.com
 - Phone / WhatsApp: +20 102 729 5412 — https://wa.me/201027295412
 - Website: https://youssef-abbas-portofolio.vercel.app/
+- Site languages: English and Arabic (RTL)
+- CV: https://youssef-abbas-portofolio.vercel.app/Youssef_Abbas_FullStack_Developer_CV.pdf
 - GitHub: https://github.com/YoussefAbbasDev
 - Instagram: https://www.instagram.com/y_abbas12/
 
