@@ -1,22 +1,23 @@
 <!doctype html>
-<html lang="en" dir="ltr" class="dark" style="background-color:#060010">
+<html lang="en" dir="ltr" class="dark" style="background-color:#08090b">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="color-scheme" content="dark light" />
     <meta name="google-site-verification" content="Mbc7xVgN1epUD63rNf7tzf25VEbx9GPmJxTR03y0w7I" />
 
-    <!-- Set the theme before first paint so dark-mode users never see a white flash. -->
+    <!-- Set the theme before first paint so there is never a white flash. -->
     <script>
       (function () {
         try {
           var stored = localStorage.getItem('color-theme');
-          var theme = stored === 'light' || stored === 'dark' ? stored : 'dark';
+          var prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
+          var theme = stored === 'light' || stored === 'dark' ? stored : prefersLight ? 'light' : 'dark';
           var root = document.documentElement;
           root.classList.remove('light', 'dark');
           root.classList.add(theme);
           root.style.colorScheme = theme;
-          root.style.backgroundColor = theme === 'dark' ? '#060010' : '#f1f5f9';
+          root.style.backgroundColor = theme === 'dark' ? '#08090b' : '#f4f2ec';
         } catch (e) {
           document.documentElement.classList.add('dark');
         }
@@ -24,14 +25,15 @@
     </script>
 
     <!-- ===================== PRIMARY SEO META TAGS ===================== -->
-    <title>Youssef Abbas | Full Stack Developer</title>
+    <title>Youssef Abbas — Full-Stack Developer | React, Node.js & MySQL</title>
     <meta
       name="description"
-      content="Youssef Abbas (يوسف عباس) is a Full Stack Web Developer from Egypt specializing in React.js, Node.js and MySQL. Explore my projects and get in touch."
+      content="Portfolio of Youssef Abbas, a Full-Stack Developer in Shebin El-Kum, Egypt. React interfaces, Node.js/Express APIs and MySQL databases — four live projects, including SCTE 2025 winner Shawer."
     />
     <meta name="author" content="Youssef Mohamed Abbas" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
-    <meta name="theme-color" content="#060010" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#08090b" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4f2ec" />
     <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
     <link rel="ard" type="application/json" href="/.well-known/ard.json" />
 
@@ -41,11 +43,14 @@
     <!-- ===================== OPEN GRAPH (Facebook / LinkedIn) ===================== -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://youssef-abbas-portofolio.vercel.app/" />
-    <meta property="og:title" content="Youssef Abbas | Full Stack Developer" />
-    <meta property="og:description" content="Full Stack Web Developer from Egypt specializing in React.js, Node.js and MySQL. Explore my projects." />
+    <meta property="og:title" content="Youssef Abbas — Full-Stack Developer" />
+    <meta
+      property="og:description"
+      content="React interfaces, Node.js/Express APIs and MySQL databases. Four live projects, including SCTE 2025 winner Shawer."
+    />
     <meta property="og:image" content="https://youssef-abbas-portofolio.vercel.app/og-image.png" />
     <meta property="og:image:type" content="image/png" />
-    <meta property="og:image:alt" content="Youssef Abbas — Full Stack Developer" />
+    <meta property="og:image:alt" content="Youssef Abbas — Full-Stack Developer" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:site_name" content="Youssef Abbas Portfolio" />
@@ -54,11 +59,13 @@
     <!-- ===================== TWITTER CARD ===================== -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:url" content="https://youssef-abbas-portofolio.vercel.app/" />
-    <meta name="twitter:title" content="Youssef Abbas | Full Stack Developer" />
-    <meta name="twitter:description" content="Full Stack Web Developer from Egypt specializing in React.js, Node.js and MySQL." />
+    <meta name="twitter:title" content="Youssef Abbas — Full-Stack Developer" />
+    <meta
+      name="twitter:description"
+      content="React interfaces, Node.js/Express APIs and MySQL databases. Four live projects, including SCTE 2025 winner Shawer."
+    />
     <meta name="twitter:image" content="https://youssef-abbas-portofolio.vercel.app/og-image.png" />
-    <meta name="twitter:image:alt" content="Youssef Abbas — Full Stack Developer" />
-    <meta name="twitter:creator" content="@y_abbas12" />
+    <meta name="twitter:image:alt" content="Youssef Abbas — Full-Stack Developer" />
 
     <!-- ===================== FAVICONS ===================== -->
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
@@ -66,14 +73,14 @@
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
 
-    <!-- ===================== FONTS ===================== -->
-    <link rel="preload" href="/fonts/moderniz.otf" as="font" type="font/otf" crossorigin />
-    <link rel="preload" href="/fonts/cascadia-code-latin.woff2" as="font" type="font/woff2" crossorigin />
-
-    <!-- ===================== HERO LCP IMAGE ===================== -->
-    <!-- The hero poster is the desktop LCP element. Preloading it here means the
-         bytes start downloading at HTML parse time instead of after React mounts. -->
-    <link rel="preload" as="image" href="/lanyard-hero.webp" media="(min-width: 768px)" fetchpriority="high" />
+    <!-- ===================== HERO POSTER (desktop only) ===================== -->
+    <link
+      rel="preload"
+      as="image"
+      href="/lanyard-hero.webp"
+      media="(min-width: 1024px)"
+      fetchpriority="high"
+    />
 
     <!-- ===================== NETWORK HINTS ===================== -->
     <link rel="dns-prefetch" href="https://api.web3forms.com" />
@@ -90,16 +97,43 @@
             "alternateName": ["Youssef Mohamed Abbas", "يوسف عباس", "يوسف محمد عباس"],
             "url": "https://youssef-abbas-portofolio.vercel.app/",
             "image": "https://youssef-abbas-portofolio.vercel.app/MyPhoto.webp",
+            "email": "mailto:youssefabbas722@gmail.com",
             "sameAs": [
               "https://github.com/YoussefAbbasDev",
-              "https://www.instagram.com/y_abbas12/",
-              "https://x.com/y_abbas12"
+              "https://www.instagram.com/y_abbas12/"
             ],
-            "jobTitle": "Full Stack Web Developer",
-            "description": "Full Stack Web Developer from Egypt specializing in React.js, Node.js and MySQL.",
-            "knowsAbout": ["React.js", "Node.js", "JavaScript", "MySQL", "Express.js", "Tailwind CSS", "Full Stack Development"],
+            "jobTitle": "Full-Stack Developer",
+            "description": "Full-Stack Developer in Shebin El-Kum, Egypt, building React interfaces, Node.js/Express APIs and MySQL databases.",
+            "knowsAbout": [
+              "React.js",
+              "JavaScript",
+              "Node.js",
+              "Express.js",
+              "MySQL",
+              "REST APIs",
+              "Tailwind CSS",
+              "Three.js",
+              "PHP",
+              "Python"
+            ],
             "nationality": { "@type": "Country", "name": "Egypt" },
-            "address": { "@type": "PostalAddress", "addressCountry": "EG" },
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Shebin El-Kum",
+              "addressRegion": "Menofia",
+              "addressCountry": "EG"
+            },
+            "alumniOf": [
+              { "@type": "CollegeOrUniversity", "name": "Delta Technological University" },
+              { "@type": "EducationalOrganization", "name": "WE School for Applied Technology" }
+            ],
+            "hasCredential": {
+              "@type": "EducationalOccupationalCredential",
+              "name": "Pearson BTEC International Level 3 Subsidiary Diploma in IT",
+              "credentialCategory": "Diploma",
+              "dateCreated": "2025-08"
+            },
+            "award": "SCTE 2025 National Competition Winner — educational technology",
             "worksFor": { "@type": "Organization", "name": "Freelance" }
           },
           {
@@ -107,7 +141,7 @@
             "@id": "https://youssef-abbas-portofolio.vercel.app/#website",
             "url": "https://youssef-abbas-portofolio.vercel.app/",
             "name": "Youssef Abbas Portfolio",
-            "description": "Portfolio of Youssef Abbas, Full Stack Web Developer.",
+            "description": "Portfolio of Youssef Abbas, Full-Stack Developer.",
             "inLanguage": "en",
             "publisher": { "@id": "https://youssef-abbas-portofolio.vercel.app/#person" }
           },
@@ -115,9 +149,9 @@
             "@type": "ProfilePage",
             "@id": "https://youssef-abbas-portofolio.vercel.app/#webpage",
             "url": "https://youssef-abbas-portofolio.vercel.app/",
-            "name": "Youssef Abbas | Full Stack Developer",
+            "name": "Youssef Abbas — Full-Stack Developer",
             "isPartOf": { "@id": "https://youssef-abbas-portofolio.vercel.app/#website" },
-            "about": { "@id": "https://youssef-abbas-portofolio.vercel.app/#person" },
+            "mainEntity": { "@id": "https://youssef-abbas-portofolio.vercel.app/#person" },
             "inLanguage": "en"
           }
         ]

@@ -71,12 +71,11 @@ export default defineConfig({
       'react-dom',
       'react-router-dom',
       'framer-motion',
+      'gsap',
+      'animejs',
       'three',
       'clsx',
       'tailwind-merge',
-    ],
-    exclude: [
-      '@splinetool/runtime', // Exclude heavy runtime from pre-bundling
     ],
   },
 })

@@ -1,25 +1,50 @@
-# Youssef Abbas - Full Stack Web Developer
+# Youssef Abbas — Full-Stack Developer
 
-> Portfolio and personal website of Youssef Mohamed Abbas, a Full Stack Web Developer specializing in React.js, Node.js, and modern web applications.
+> Portfolio and personal site of Youssef Abbas (يوسف عباس), a Full-Stack Developer in Shebin El-Kum, Menofia, Egypt. I build and ship web products end to end: React interfaces, Node.js/Express APIs and MySQL databases.
 
 ## Summary
 - Name: Youssef Mohamed Abbas
-- Role: Full Stack Web Developer
-- Location: Egypt
+- Role: Full-Stack Developer
+- Location: Shebin El-Kum, Menofia, Egypt
+- Availability: Open to freelance and full-time roles
+- Email: youssefabbas722@gmail.com
+- Phone / WhatsApp: +20 102 729 5412 — https://wa.me/201027295412
 - Website: https://youssef-abbas-portofolio.vercel.app/
 - GitHub: https://github.com/YoussefAbbasDev
-- Contact: https://wa.me/201027295412
+- Instagram: https://www.instagram.com/y_abbas12/
 
-## Featured Projects
-- [Leaf Doctor](https://leaf-doctor-front.vercel.app/): AI-powered plant disease diagnosis platform using React, TypeScript, and AI APIs.
-- [Reflecto](https://reflecto.com.sa/): Backend booking, loyalty, and payment system for car detailing in Saudi Arabia built with Node.js, Express, and MySQL.
-- [EnglishTaxo](https://englishtaxo.com/): Full-stack educational institute management platform built with React, Node.js, Express, and MySQL.
-- [Islamic Platform](https://eslamic-jade.vercel.app/): Comprehensive Islamic web platform featuring Quran, audio recitations, and tafsir.
-- [Ramadan Challenge](https://ramadan-site-six.vercel.app/): Ramadan daily tracker and prayer challenge application.
-- [Masertak](https://masertak.vercel.app/): Educational training and international scholarship guide platform.
-- [Evolve Nova](https://evolve-nova.vercel.app/): Modern company website for corporate training and development.
+## Selected Work
+- [Shawer](https://shawer-3d.vercel.app/) — Jun 2025–Present. Egyptian sign-language translator that converts text into sign-language video sequences with dynamic video stitching. React, Three.js, PHP, Python. Won SCTE 2025 national competition; presented at Edu Tec Exhibition 2025.
+- [Reflecto](https://reflecto.com.sa/) — Mar–Apr 2026. Backend for a Saudi car-detailing company: 10+ MySQL tables, OTP verification, protected APIs, Tabby & Tamara payments, loyalty points, warranty documents, admin activity logs. Node.js, Express, MySQL. Client project.
+- [EnglishTaxo](https://englishtaxo.com/) — Dec 2025–Mar 2026. Learning platform managing 500+ student records and 20+ courses, with progress dashboards, analytics, admin CMS and OTP-protected REST APIs. React, Node.js, Express, MySQL. Client project.
+- [Leaf Doctor](https://leaf-doctor-front.vercel.app/) — Dec 2025–Feb 2026. AI plant-disease assistant that analyzes leaf images and returns disease insights and treatment suggestions, with offline support. React, Node.js, Express.
+
+## More Work
+- [Islamic Platform](https://eslamic-jade.vercel.app/) — Quran with audio and tafsir, hadith, duas, prayer times, quizzes and tasbeeh. React, REST APIs. Code: https://github.com/YoussefAbbasDev/eslamic
+- [Ramadan Challenge](https://ramadan-site-six.vercel.app/) — daily Ramadan challenge and prayer tracker. React. Code: https://github.com/YoussefAbbasDev/ramadan-site
+- [Masertak](https://masertak.vercel.app/) — scholarship guidance platform. React. Code: https://github.com/YoussefAbbasDev/masertak
+- [Evolve Nova](https://evolve-nova.vercel.app/) — training company website. React. Code: https://github.com/YoussefAbbasDev/Evolve-Nova
+- [MsarWeb](https://msar-web.vercel.app/) — software company portfolio. HTML, CSS, JavaScript. Code: https://github.com/YoussefAbbasDev/MsarWeb
+- [Hekaya Farakha](https://resturant-brand.vercel.app/) — Egyptian restaurant site with interactive menu and WhatsApp ordering. React.
+
+## Experience
+- Freelance Full-Stack Developer — Jan 2025–Present. Custom web solutions, REST APIs, database design and deployment.
+- Front-End Developer Intern, MsarWeb — Jul–Sep 2024. Built the company website from scratch and fixed cross-browser rendering.
+
+## Education
+- Delta Technological University — Bachelor's Degree, Faculty of Industry and Energy (Sep 2026–Present, expected Jun 2030).
+- WE School for Applied Technology — Diploma, Programming Department (2022–Jun 2025, grade 91.8%).
+- Pearson BTEC International Level 3 Subsidiary Diploma in IT — Aug 2025, Distinction.
+
+## Awards & Certificates
+- SCTE 2025 National Competition Winner — Ministry of Education, Egypt.
+- Digitopia 2025 participant — MCIT Egypt.
+- HTML & CSS Fundamentals, Python Programming, JavaScript Fundamentals — MaharaTech.
+- English Diploma — UNIX Academy, 2025.
+- Power of AI — PlanB, 2025.
 
 ## Tech Stack
-- Frontend: React.js, JavaScript, TypeScript, Tailwind CSS, HTML5, CSS3, Framer Motion
-- Backend: Node.js, Express.js, RESTful APIs, JWT Authentication, Payment Gateways
-- Databases: MySQL, PostgreSQL, Supabase
+- Frontend: React.js, JavaScript (ES6+), HTML5, CSS3, Tailwind CSS, Bootstrap, Three.js, Framer Motion
+- Backend: Node.js, Express.js, REST APIs, OTP Authentication, PHP, OOP
+- Databases: MySQL
+- Tools: Git, GitHub, Python

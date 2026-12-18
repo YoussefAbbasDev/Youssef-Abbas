@@ -1,18 +1,24 @@
 {
-  "schema_version": "1.0",
-  "name": "Youssef Abbas Portfolio",
-  "description": "Portfolio of Youssef Abbas, Full Stack Web Developer specializing in React.js, Node.js, and modern web applications.",
-  "url": "https://youssef-abbas-portofolio.vercel.app/",
-  "resources": [
+  "specVersion": "1.0",
+  "host": {
+    "displayName": "Youssef Abbas Portfolio",
+    "identifier": "youssef-abbas-portofolio.vercel.app",
+    "url": "https://youssef-abbas-portofolio.vercel.app/"
+  },
+  "entries": [
     {
-      "name": "LLM Reference",
+      "identifier": "urn:air:youssef-abbas-portofolio.vercel.app:doc:llms-txt",
+      "displayName": "LLM Reference Guide",
       "type": "text/markdown",
-      "url": "https://youssef-abbas-portofolio.vercel.app/llms.txt"
+      "url": "https://youssef-abbas-portofolio.vercel.app/llms.txt",
+      "description": "Portfolio and skills summary for AI agents and LLMs."
     },
     {
-      "name": "AI Catalog",
+      "identifier": "urn:air:youssef-abbas-portofolio.vercel.app:catalog:ai-catalog",
+      "displayName": "AI Catalog",
       "type": "application/json",
-      "url": "https://youssef-abbas-portofolio.vercel.app/ai-catalog.json"
+      "url": "https://youssef-abbas-portofolio.vercel.app/ai-catalog.json",
+      "description": "Structured JSON catalog of portfolio resources and links."
     }
   ]
 }
