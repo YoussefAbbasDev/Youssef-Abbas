@@ -23,7 +23,7 @@ export const en = {
     location: 'Shebin El-Kum, Menofia, Egypt',
     availability: 'Open to freelance & full-time',
     summary:
-      'I build and ship web products end to end — React interfaces, Node.js/Express APIs and MySQL databases. Four live projects, including an award-winning Egyptian sign-language translator.',
+      'I build and ship web products end to end — React interfaces, Node.js/Express APIs and MySQL databases. ',
     about:
       'I am a full-stack developer who likes the whole path: the interface people touch, the API behind it, and the database that has to stay honest. Since 2025 I have worked directly with clients, taking projects from a blank repo to a live domain — bookings, payments, dashboards and all the unglamorous parts in between.',
     aboutSecondary:
